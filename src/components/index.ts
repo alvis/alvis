@@ -29,3 +29,11 @@ export {
   DESIGN_TWEAKER_GOOGLE_FONTS_URL,
   DESIGN_TWEAKER_WORK_LAYOUTS,
 } from './DesignTweaker';
+
+export { EssayPlate, essayPlateBySlug, getEssayPlate } from './EssayPlate';
+export type {
+  EssayPlateEntry,
+  EssayPlateProps,
+  PlateShape,
+  PlateTone,
+} from './EssayPlate';
