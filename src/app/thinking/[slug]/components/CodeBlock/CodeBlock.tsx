@@ -18,7 +18,7 @@ export type CodeBlockProps = {
  * bottom, JetBrains Mono on the paper background, label-caps file caption
  * beneath the source. imports `@fontsource/jetbrains-mono/{400,500}.css` at
  * module scope. JetBrains Mono is also used by `.codex-meta`, `.codex-themes`,
- * `.codex-back`, and `.code-inline` (all of which list it first in their
+ * `.ledger-back`, and `.code-inline` (all of which list it first in their
  * `var(--font-family-mono)` chain in `src/global.css`), so it is effectively
  * loaded on every codex essay route regardless of whether a code block is
  * present; this is intentional — the editorial design pairs the mono meta-line

@@ -135,6 +135,10 @@ Navy footer unchanged in structure/copy ("Persistent enthusiast / by choice."). 
 
 Centered emblem + ALVIS wordmark; nav split either side (Home About · emblem · Now Work Thinking). Fixes the current home/interior header inconsistency. Mobile: emblem centered, nav collapses to the existing drawer.
 
+### Essay page — **Ledger reading rail** (`/thinking/[slug]`)
+
+Masthead with word-by-word title reveal, the lead art clipped in with its self-drawing essay plate, then prose with a drop cap. On wide screens a sticky ledger rail lists the essay's sections with a progress needle; each stop is an in-page link that scrolls to its section and updates the URL hash. Narrow screens get a top progress bar instead. Endnotes close with themes and connected notes. Reveal motion is skipped under reduced motion and dropped in print.
+
 ### Cards / plates
 
 Paper-raised background, 1px `--color-rule` border, radius 8px (4px small controls, 12px large mockup containers only). Depth is paper-like: subtle shadow `0 10px 30px rgba(22,39,71,.1)` for mounted plates only.
@@ -270,6 +274,7 @@ No component library — hand-rolled (existing pattern, single consumer each, so
 | Footer pigment bloom | local | directions/component-footer.html (B) | src/components/Footer |
 | Centered masthead header | local | directions/component-header-type.html (i-C) | src/components/Header + Navigation |
 | Portrait ledger crosshairs | local | winner-preview.html | src/sections/Intro |
+| Ledger essay page + reading rail | local | Blog D — Ledger Refined (claude.ai design) | src/app/thinking/[slug]/components |
 
 ---
 

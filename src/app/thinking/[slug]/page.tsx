@@ -3,7 +3,7 @@ import { notFound } from 'next/navigation';
 import { Header } from '#components';
 import { essays } from '#content';
 
-import { Manuscript } from './components/Manuscript';
+import { EssayArticle } from './components/EssayArticle';
 
 import type { Metadata } from 'next';
 import type { FC } from 'react';
@@ -40,11 +40,9 @@ export const generateMetadata = async ({
 };
 
 /**
- * individual essay page rendered with the Codex (`Manuscript`) layout. the
- * page wraps the article in a hero-style `<header>` carrying the watercolor
- * wash + math-lines decoration so the splash paints across the top of the
- * viewport behind the nav (matching the `/` home layout), then renders the
- * article below. typography is driven by the codex CSS token contract.
+ * individual essay page in the ledger reading layout: the site header, then
+ * the essay article with its sticky reading rail. the main landmark keeps its
+ * overflow visible so the rail and the narrow-screen progress bar can stick
  * @param props component props
  * @param props.params route params
  * @returns essay page or `notFound` redirect when the slug is unknown
@@ -59,18 +57,9 @@ export default (async function EssayPage({ params }) {
 
   return (
     <>
-      <header className="relative isolate overflow-visible bg-(--color-paper) text-(--color-ink)">
-        <div className="watercolor-paper absolute top-0 right-0 bottom-[-12rem] left-0 -z-30" />
-        <div
-          aria-hidden="true"
-          className="math-lines absolute top-0 right-0 bottom-[-12rem] left-0 -z-10"
-        />
-
-        <Header />
-      </header>
-
+      <Header />
       <main className="relative isolate" id="main-content" tabIndex={-1}>
-        <Manuscript essay={essay} />
+        <EssayArticle essay={essay} essays={essays} />
       </main>
     </>
   );

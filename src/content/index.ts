@@ -1,6 +1,14 @@
 export type { ContentBlock, Essay } from './essays';
+export type { EssaySection, RelatedEssay } from './navigation';
 export { getAssetKey, getEssayThumbPath } from './assets';
 export { essays } from './essays';
+export {
+  getEssayReadingStops,
+  getRelatedEssays,
+  getSectionAnchor,
+  OPENING_ANCHOR,
+  THEMES_ANCHOR,
+} from './navigation';
 
 export interface Project {
   slug: string;
