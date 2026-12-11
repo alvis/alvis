@@ -1,5 +1,5 @@
 export type { ContentBlock, Essay } from './essays';
-export { getAssetKey } from './assets';
+export { getAssetKey, getEssayThumbPath } from './assets';
 export { essays } from './essays';
 
 export interface Project {
