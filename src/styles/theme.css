@@ -54,6 +54,7 @@
   --color-ink-soft: rgba(22, 39, 71, 0.78);
   --color-mute: rgba(22, 39, 71, 0.55);
   --color-mute-strong: #506176;
+  --color-mute-soft: #8a95a6; /* decorative marks only — fails 4.5:1 on paper */
   --color-rule: #d8c9b4;
   --color-rule-soft: rgba(216, 201, 180, 0.45);
   --color-rule-strong: rgba(216, 201, 180, 0.95);

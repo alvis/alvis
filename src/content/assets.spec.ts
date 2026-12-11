@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { getAssetKey } from './assets';
+import { getAssetKey, getEssayThumbPath } from './assets';
 
 describe('getAssetKey', () => {
   it('extracts stable keys from public paths', () => {
@@ -21,5 +21,19 @@ describe('getAssetKey', () => {
         src: '/_next/static/media/agents-need.4390zqnp851bl.png',
       }),
     ).toBe('agents-need');
+  });
+});
+
+describe('fn:getEssayThumbPath', () => {
+  it('should map lead art to its webp thumbnail', () => {
+    expect(getEssayThumbPath('/images/blog/agents-need.png')).toBe(
+      '/images/blog/thumbs/agents-need-thumb.webp',
+    );
+  });
+
+  it('should leave paths outside the blog directory unchanged', () => {
+    expect(getEssayThumbPath('/images/profile/me.webp')).toBe(
+      '/images/profile/me.webp',
+    );
   });
 });

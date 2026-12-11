@@ -123,6 +123,10 @@ Per project: caps kicker, Fraunces name, artifact sketch mounted in a hairline `
 
 Each essay: small tinted watercolor field-note card (the essay's own lead art — never a repeated placeholder), title/meta right, oxide date caps, "Read the essay →". Every essay owns unique art.
 
+### Essay list — **Ledger with underline tabs** (`/thinking`)
+
+The archive is a numbered ledger rather than field-note cards. Category tabs carry two-digit counts, with an underline marker that slides to the selected tab and a caption describing the category. Each row shows its year (first row of the year only), number, title, date and reading time. On hover or focus an arrow draws, an underline sweeps in, and on wide screens the summary opens beside a floating preview window of the lead art and its essay plate. Rows outside the category collapse and leave the tab order.
+
 ### Footer coda — **B · Pigment bloom**
 
 Navy footer unchanged in structure/copy ("Persistent enthusiast / by choice."). The real watercolor wash breathes softly behind the coda (masked radial, soft-light blend, ~8s opacity/scale loop, killed under reduced motion).
@@ -261,7 +265,8 @@ No component library — hand-rolled (existing pattern, single consumer each, so
 | Manifesto band | local | directions/component-manifesto.html (B+D) | src/sections/Details/MissionStatement |
 | Mission bridge | local | directions/component-mission-bridge.html (A) | src/sections/Details/MissionPillars |
 | Mounted-plate work entry | local | directions/component-work-entry.html (B) | src/sections/Details/WorkPreview + /work |
-| Field-note writing row | local | directions/component-writing-row.html (A) | src/sections/Writing + /thinking |
+| Field-note writing row | local | directions/component-writing-row.html (A) | src/sections/Writing |
+| Ledger essay list + underline tabs | local | Blog D — Ledger Refined (claude.ai design) | src/app/thinking/components |
 | Footer pigment bloom | local | directions/component-footer.html (B) | src/components/Footer |
 | Centered masthead header | local | directions/component-header-type.html (i-C) | src/components/Header + Navigation |
 | Portrait ledger crosshairs | local | winner-preview.html | src/sections/Intro |
