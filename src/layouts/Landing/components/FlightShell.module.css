@@ -1,0 +1,236 @@
+.container {
+  container-type: inline-size;
+}
+.mast,
+.footer {
+  width: min(92%, 1440px);
+  margin: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: relative;
+}
+.mast {
+  height: 103px;
+  font: 17px var(--flight-body);
+}
+.sign {
+  font: 36px/1 var(--flight-sign);
+  letter-spacing: -0.045em;
+  transform: rotate(-4deg);
+  white-space: nowrap;
+  padding-top: 6px;
+}
+.plane {
+  width: 38px;
+  position: absolute;
+  pointer-events: none;
+  transform: translate(-50%, 50%) rotate(-8deg);
+  background:
+    linear-gradient(#f7f1e6f2, #f7f1e6f2), url('/images/flight/paper.png'),
+    var(--flight-paper);
+  bottom: 0;
+  left: 50%;
+}
+.route {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  width: min(42vw, 590px);
+  text-align: center;
+  position: relative;
+}
+.route a {
+  position: relative;
+  line-height: 42px;
+  padding-bottom: 12px;
+}
+.route:before {
+  content: '';
+  position: absolute;
+  inset: 100% 4% auto;
+  border-bottom: 1px dashed var(--flight-rust);
+}
+.route a:after {
+  content: '';
+  position: absolute;
+  bottom: -4px;
+  left: calc(50% - 3px);
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--flight-rust);
+}
+.route:has(a:nth-child(1):is(:hover, :focus-visible)) .plane {
+  left: 10%;
+}
+.route:has(a:nth-child(2):is(:hover, :focus-visible)) .plane {
+  left: 30%;
+}
+.route:has(a:nth-child(4):is(:hover, :focus-visible)) .plane {
+  left: 70%;
+}
+.route:has(a:nth-child(5):is(:hover, :focus-visible)) .plane {
+  left: 90%;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .plane {
+    transition: left 0.48s cubic-bezier(0.3, 0.85, 0.3, 1);
+  }
+}
+.profiles,
+.profiles a,
+.footer nav {
+  display: flex;
+  align-items: center;
+}
+.profiles a {
+  gap: 6px;
+  justify-content: center;
+  font: 16px var(--flight-label);
+  min-width: 40px;
+  height: 44px;
+}
+.profiles svg {
+  font-size: 21px;
+}
+.profiles a:first-child svg {
+  font-size: 16px;
+}
+.mast a:hover,
+.menu:hover {
+  color: var(--flight-rust);
+}
+.menu,
+.blog {
+  display: none;
+}
+.drawer {
+  background: var(--flight-paper);
+  color: var(--flight-ink);
+  padding: 20px 32px 36px;
+  position: fixed;
+  margin: auto;
+  max-height: 90dvh;
+  width: min(410px, 92%);
+  border: 0;
+}
+.drawer::backdrop {
+  background: #16274799;
+}
+.drawer nav {
+  display: grid;
+  gap: 6px;
+  font: 26px/1.8 var(--flight-display);
+}
+.drawer a {
+  border-bottom: 1px solid #16274730;
+}
+.drawer button {
+  display: block;
+  margin-left: auto;
+  width: 44px;
+  font-size: 32px;
+}
+.footer {
+  width: var(--footer-width, min(92%, 1440px));
+  padding: 22px 0 30px;
+  gap: 22px;
+  font: 16px var(--flight-body);
+}
+.footer nav {
+  gap: clamp(22px, 3vw, 50px);
+}
+.footer nav a,
+.footer > a:last-child {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+.footer a:hover,
+.footer a[aria-current='page'] {
+  color: var(--footer-accent, var(--flight-rust));
+  text-decoration: underline;
+  text-underline-offset: 0.4em;
+}
+.footer > a:last-child {
+  color: var(--footer-accent, var(--flight-rust));
+  font: 23px/1 var(--flight-hand);
+  transform: rotate(-3deg);
+}
+.landing::before {
+  content: '';
+  display: block;
+  height: clamp(84px, 11vw, 205px);
+  background: url('/images/flight/harbour.webp') center / 100% 100% no-repeat;
+  mask-image: linear-gradient(transparent, black 15% 74%, transparent);
+}
+@media (max-width: 680px) {
+  .landing::before {
+    background-image: url('/images/flight/harbour-small.webp');
+    height: 21vw;
+  }
+}
+@container (max-width: 1023px) {
+  .route,
+  .profiles span {
+    display: none;
+  }
+  .mast {
+    height: 81px;
+    padding-bottom: 19px;
+    font-size: 16px;
+    gap: 4px;
+  }
+  .mast:before {
+    content: '';
+    position: absolute;
+    inset: auto 0 19px;
+    border-top: 1px dashed var(--flight-rust);
+  }
+  .sign {
+    font-size: 30px;
+  }
+  .blog {
+    display: grid;
+    align-items: center;
+    height: 62px;
+    position: relative;
+  }
+  .menu {
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 44px;
+  }
+  .profiles a {
+    min-width: 37px;
+  }
+  .blog .plane {
+    width: 31px;
+  }
+}
+@media (max-width: 760px) {
+  .footer {
+    font-size: 16px;
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+  .footer nav {
+    order: -1;
+    gap: 8px;
+    justify-content: space-around;
+    width: 100%;
+  }
+}
+@container (max-width: 385px) {
+  .profiles a {
+    min-width: 31px;
+  }
+  .sign {
+    font-size: 25px;
+  }
+}
+
+.mast a[aria-current='page'] {
+  color: var(--flight-rust);
+}
