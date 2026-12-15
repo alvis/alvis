@@ -1,30 +1,13 @@
-import { Header } from '#components';
-import { essays } from '#content';
-
-import { EssayLedger } from './components/EssayLedger';
-import { LedgerIntro } from './components/LedgerIntro';
+import { getIndexMetadata } from '../blog/blog.metadata';
+import { BlogIndexPage } from '../blog/components/BlogIndexPage';
 
 import type { Metadata } from 'next';
 import type { FC } from 'react';
 
-export const metadata: Metadata = {
-  title: 'Thinking and Writing - Alvis Tang',
-  description:
-    'Essays by Alvis Tang on context-aware AI, agents, provenance, meaningful work, complexity, and design.',
-};
+// the canonical URL points at `/blog`; this route keeps old links working
+export const metadata: Metadata = getIndexMetadata();
 
-/** thinking page */
+/** `/thinking` alias of the Flight log index */
 export default (function ThinkingPage() {
-  return (
-    <>
-      <Header />
-      <main
-        className="relative overflow-x-clip"
-        id="main-content"
-        tabIndex={-1}>
-        <LedgerIntro />
-        <EssayLedger essays={essays} />
-      </main>
-    </>
-  );
+  return <BlogIndexPage />;
 } satisfies FC);

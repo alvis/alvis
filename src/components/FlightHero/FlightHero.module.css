@@ -1,0 +1,772 @@
+/*
+ * Homepage hero: watercolour portrait beside a lake, a remixable name, and
+ * dots that gather into a paper plane.
+ *
+ * The page root supplies --flight-paper, --flight-ink, --flight-rust and the
+ * --flight-display / -body / -italic / -label / -hand font stacks. Every token
+ * below falls back to the approved values so the hero also stands alone.
+ */
+
+/* the name's letters; each face is subset to the glyphs of "Alvis" */
+@font-face {
+  font-display: swap;
+  font-family: 'flight-hero-press';
+  src: url('/images/flight/hero/fonts/press-alvis.woff2') format('woff2');
+}
+
+@font-face {
+  font-display: swap;
+  font-family: 'flight-hero-lora';
+  src: url('/images/flight/hero/fonts/lora-alvis.woff2') format('woff2');
+}
+
+@font-face {
+  font-display: swap;
+  font-family: 'flight-hero-bodoni-moda';
+  src: url('/images/flight/hero/fonts/bodoni-moda-alvis.woff2') format('woff2');
+}
+
+@font-face {
+  font-display: swap;
+  font-family: 'flight-hero-neon';
+  src: url('/images/flight/hero/fonts/neon-alvis.woff2') format('woff2');
+}
+
+@font-face {
+  font-display: swap;
+  font-family: 'flight-hero-playfair-display';
+  src: url('/images/flight/hero/fonts/playfair-display-alvis.woff2')
+    format('woff2');
+}
+
+@font-face {
+  font-display: swap;
+  font-family: 'flight-hero-carve';
+  src: url('/images/flight/hero/fonts/carve-alvis.woff2') format('woff2');
+}
+
+@font-face {
+  font-display: swap;
+  font-family: 'flight-hero-bricolage-grotesque';
+  src: url('/images/flight/hero/fonts/bricolage-grotesque-alvis.woff2')
+    format('woff2');
+}
+
+@font-face {
+  font-display: swap;
+  font-family: 'flight-hero-instrument-serif';
+  src: url('/images/flight/hero/fonts/instrument-serif-alvis.woff2')
+    format('woff2');
+}
+
+.root {
+  --hero-paper: var(--flight-paper, #f7f1e6);
+  --hero-ink: var(--flight-ink, #162747);
+  --hero-rust: var(--flight-rust, #a64b2a);
+  --hero-spot: #c76440;
+  --hero-sun: #efc676;
+  --hero-raised: #fff9ee;
+  --hero-hover: #244664;
+  --hero-display: var(--flight-display, 'DM Sans'), Georgia, serif;
+  --hero-body: var(--flight-body, 'Inter'), Georgia, serif;
+  --hero-italic: var(--flight-italic, 'Fraunces'), Georgia, serif;
+  --hero-label: var(--flight-label, 'IBM Plex Sans'), sans-serif;
+  --hero-hand: var(--flight-hand, 'Caveat'), cursive;
+  --hero-measure: min(84vw, 1306px);
+
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  color: var(--hero-ink);
+  font-family: var(--hero-body);
+}
+
+.root,
+.root *,
+.root *::before,
+.root *::after {
+  box-sizing: border-box;
+}
+
+.root :is(h1, p) {
+  margin: 0;
+}
+
+.root button {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.root :is(a, button):focus-visible {
+  outline: 2px dashed var(--hero-rust);
+  outline-offset: 3px;
+}
+
+.root .srOnly {
+  position: absolute;
+  overflow: hidden;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  border: 0;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* scenery */
+
+.root .sea {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: min(27.08vw, 425px);
+  pointer-events: none;
+  mask-composite: intersect;
+  mask-image:
+    linear-gradient(
+      102deg,
+      black 37%,
+      rgb(0 0 0 / 0.733) 48%,
+      transparent 63%
+    ),
+    linear-gradient(transparent, black 18% 80%, transparent);
+}
+
+.root .sea img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: left bottom;
+}
+
+.root .dust {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.root .intro {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  width: var(--hero-measure);
+  min-height: min(45vw, 700px);
+  margin-inline: auto;
+  padding-top: min(5.8vw, 94px);
+  padding-bottom: min(14.7vw, 228px);
+}
+
+.root .wash {
+  position: absolute;
+  right: -14%;
+  bottom: 1%;
+  width: 68%;
+  height: 48%;
+  pointer-events: none;
+  mask-image: linear-gradient(
+    transparent,
+    rgb(0 0 0 / 0.6) 51%,
+    rgb(0 0 0 / 0.867) 70%,
+    transparent
+  );
+}
+
+.root .washImage {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
+}
+
+/* words */
+
+.root .words {
+  position: relative;
+  z-index: 1;
+  width: 52%;
+  min-width: 0;
+  padding-left: 1.3%;
+}
+
+.root .title {
+  margin: 0 0 0.25em -0.035em;
+  color: var(--hero-ink);
+  font-family: var(--hero-display);
+  font-size: var(--name-size, min(7.7vw, 115px));
+  font-weight: 400;
+  letter-spacing: -0.045em;
+  line-height: 1.02;
+  white-space: nowrap;
+  word-spacing: 0.04em;
+}
+
+.root .letters {
+  position: relative;
+  display: inline-flex;
+  margin-left: 0.025em;
+  font-family: var(--hero-italic);
+  letter-spacing: -0.052em;
+}
+
+.root .letterRow {
+  display: inline-flex;
+  gap: 0.03em;
+  align-items: center;
+}
+
+.root .letter {
+  display: inline-block;
+  padding: 0 0.06em;
+  font-size: 0.83em;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 1.14;
+  rotate: var(--letter-tilt, 0deg);
+}
+
+.root .letter[data-face='press'] {
+  font-family: 'flight-hero-press', var(--hero-display);
+}
+
+.root .letter[data-face='lora'] {
+  font-family: 'flight-hero-lora', var(--hero-display);
+}
+
+.root .letter[data-face='bodoni-moda'] {
+  font-family: 'flight-hero-bodoni-moda', var(--hero-display);
+}
+
+.root .letter[data-face='neon'] {
+  font-family: 'flight-hero-neon', var(--hero-display);
+}
+
+.root .letter[data-face='playfair-display'] {
+  font-family: 'flight-hero-playfair-display', var(--hero-display);
+}
+
+.root .letter[data-face='carve'] {
+  font-family: 'flight-hero-carve', var(--hero-display);
+}
+
+.root .letter[data-face='bricolage-grotesque'] {
+  font-family: 'flight-hero-bricolage-grotesque', var(--hero-display);
+}
+
+.root .letter[data-face='instrument-serif'] {
+  font-family: 'flight-hero-instrument-serif', var(--hero-display);
+}
+
+.root .letter[data-ink='0'],
+.root .letter[data-ink='3'] {
+  background: var(--hero-ink);
+  color: #fff;
+}
+
+.root .letter[data-ink='1'] {
+  background: var(--hero-spot);
+  color: #200f20;
+}
+
+.root .letter[data-ink='2'] {
+  background: var(--hero-sun);
+  color: #181335;
+}
+
+.root .letter[data-ink='4'] {
+  background: var(--hero-raised);
+  color: var(--hero-ink);
+}
+
+.root .letter[data-tilt='0'] {
+  --letter-tilt: -6deg;
+}
+
+.root .letter[data-tilt='1'] {
+  --letter-tilt: 4deg;
+}
+
+.root .letter[data-tilt='2'] {
+  --letter-tilt: -4deg;
+}
+
+.root .letter[data-tilt='3'] {
+  --letter-tilt: 7deg;
+}
+
+.root .letter[data-tilt='4'] {
+  --letter-tilt: -3deg;
+}
+
+.root .remix {
+  display: flex;
+  gap: 3px;
+  align-items: center;
+  width: fit-content;
+  min-height: 40px;
+  margin: 10px 0 0.7em 48%;
+  color: var(--hero-rust);
+  font: clamp(20px, 1.7vw, 32px) / 1 var(--hero-hand);
+  rotate: -3deg;
+}
+
+.root .remix:hover {
+  color: var(--hero-ink);
+}
+
+.root .remixArrow {
+  flex: none;
+  rotate: -26deg;
+}
+
+.root .lead {
+  max-width: 22em;
+  font-size: clamp(20px, 1.65vw, 26px);
+  letter-spacing: -0.012em;
+  line-height: 1.37;
+  text-wrap: pretty;
+}
+
+.root .lead + .lead {
+  margin-top: 0.75em;
+}
+
+.root .inlineLink {
+  border-bottom: 1px solid var(--hero-rust);
+  color: inherit;
+  text-decoration: none;
+}
+
+.root .inlineLink:hover {
+  color: var(--hero-rust);
+}
+
+.root .actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px clamp(25px, 2.7vw, 44px);
+  align-items: center;
+  margin-top: 2em;
+  font: 400 clamp(16px, 1.29vw, 20px) / 1.25 var(--hero-label);
+}
+
+.root .primary,
+.root .ink {
+  display: inline-flex;
+  align-items: center;
+  color: inherit;
+  text-decoration: none;
+}
+
+.root .primary {
+  position: relative;
+  isolation: isolate;
+  gap: 0.42em;
+  min-height: 50px;
+  padding: 0.82em 1.25em;
+  border: 1px solid var(--hero-ink);
+  background: var(--hero-ink);
+  color: #fffaf1;
+  transition:
+    transform 0.3s,
+    background 0.3s;
+}
+
+.root .primary::after {
+  position: absolute;
+  z-index: -1;
+  inset: 3px -5px -5px 3px;
+  border: 1px solid var(--hero-ink);
+  content: '';
+  transition: transform 0.3s;
+}
+
+.root .primary:hover {
+  background: var(--hero-hover);
+  transform: translate(3px, 3px);
+}
+
+.root .primary:hover::after {
+  transform: translate(-3px, -3px);
+}
+
+.root .ink {
+  position: relative;
+  gap: 0.58em;
+  width: fit-content;
+  min-height: 44px;
+}
+
+.root .ink::after {
+  position: absolute;
+  right: 0;
+  bottom: 6px;
+  left: 0;
+  border-bottom: 1px solid var(--hero-rust);
+  content: '';
+  rotate: -1.4deg;
+}
+
+.root .xMark {
+  width: 0.89em;
+  height: 0.89em;
+}
+
+.root .arrowOut,
+.root .arrowDown {
+  flex: none;
+  width: 1.1em;
+  height: 1.1em;
+}
+
+.root .arrowOut {
+  margin-left: 0.4em;
+  rotate: -45deg;
+}
+
+.root .arrowDown {
+  rotate: 90deg;
+}
+
+/* the painting */
+
+.root .painting {
+  position: absolute;
+  right: -0.5%;
+  bottom: 8%;
+  width: 51%;
+  aspect-ratio: 800 / 723;
+}
+
+.root .portrait {
+  position: absolute;
+  inset: 0;
+  translate: 0 3%;
+  pointer-events: none;
+  mask-image: linear-gradient(
+    black 72%,
+    rgb(0 0 0 / 0.933) 80%,
+    transparent 99%
+  );
+}
+
+.root .portrait img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  transition: opacity 0.65s;
+}
+
+.root .sketch {
+  opacity: 0;
+}
+
+.root .sketched .watercolour {
+  opacity: 0;
+}
+
+.root .sketched .sketch {
+  opacity: 1;
+}
+
+.root .draw {
+  position: absolute;
+  z-index: 3;
+  top: 12%;
+  right: 1%;
+  padding: 10px 4px 0;
+  color: var(--hero-rust);
+  font: clamp(19px, 1.7vw, 26px) / 1.2 var(--hero-hand);
+  rotate: -7deg;
+}
+
+/* the pencil stays at rest; the words appear on hover, focus or when pressed */
+.root .draw::before {
+  position: absolute;
+  top: 12%;
+  right: 15%;
+  width: 25px;
+  height: 25px;
+  background: currentcolor;
+  content: '';
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.55' stroke-linejoin='round'%3E%3Cpath d='m4 15 12-12q1-1 2 0l3 3q1 1 0 2L9 20l-6 1zM14 5l5 5M4 15l5 5M6 17 17 6'/%3E%3C/svg%3E")
+    center / contain no-repeat;
+  transition: opacity 0.22s;
+}
+
+.root .draw span,
+.root .draw svg {
+  opacity: 0;
+  transition: opacity 0.22s;
+}
+
+.root .draw span {
+  text-shadow: 0 0 5px var(--hero-paper);
+}
+
+.root .draw svg {
+  display: block;
+  width: 3em;
+  height: auto;
+  transform: translate(-0.75em, 0.1em);
+  transition:
+    opacity 0.22s,
+    transform 0.34s;
+}
+
+.root .draw:focus-visible::before,
+.root .draw[aria-pressed='true']::before {
+  opacity: 0;
+}
+
+.root .draw:focus-visible span,
+.root .draw:focus-visible svg,
+.root .draw[aria-pressed='true'] span,
+.root .draw[aria-pressed='true'] svg {
+  opacity: 1;
+}
+
+@media (hover: hover) {
+  .root .painting:hover .draw::before {
+    opacity: 0;
+  }
+
+  .root .painting:hover .draw span,
+  .root .painting:hover .draw svg {
+    opacity: 1;
+  }
+
+  .root .draw:hover svg {
+    transform: translate(-1.1em, 0.2em);
+  }
+}
+
+/* the dots and the trail they leave */
+
+.root .perspective {
+  position: absolute;
+  z-index: 2;
+  top: 7%;
+  left: 48%;
+  display: block;
+  width: 18.5%;
+  cursor: ew-resize;
+  touch-action: pan-y;
+  transform: rotate(-5deg);
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.root .dots {
+  display: block;
+  width: 100%;
+  height: auto;
+  transform: scale(0.75);
+  transform-origin: 50% 50%;
+}
+
+.root .trail {
+  position: absolute;
+  top: 20%;
+  left: 47%;
+  width: 15%;
+  color: var(--hero-spot);
+  opacity: 0.75;
+  pointer-events: none;
+  transform: rotate(6deg);
+}
+
+/* below the widest layout */
+
+@media (max-width: 1050px) {
+  .root {
+    --hero-measure: 89vw;
+  }
+
+  .root .intro {
+    padding-top: 6.5vw;
+    padding-bottom: 16vw;
+  }
+
+  .root .words {
+    width: 49%;
+  }
+
+  .root .lead {
+    font-size: clamp(18px, 2.04vw, 22px);
+  }
+
+  .root .actions {
+    margin-top: 1.45em;
+  }
+
+  .root .painting {
+    right: -4%;
+    bottom: 9%;
+    width: 54%;
+  }
+
+  .root .draw {
+    top: 8%;
+    right: 0;
+  }
+}
+
+@media (min-width: 701px) and (max-width: 1040px) {
+  .root .perspective {
+    top: 5%;
+    left: 49%;
+    width: 18%;
+  }
+
+  .root .trail {
+    top: 17%;
+    left: 49%;
+  }
+}
+
+@media (max-width: 850px) {
+  .root .intro {
+    padding-bottom: 17vw;
+  }
+
+  .root .words {
+    width: 50%;
+  }
+
+  .root .actions {
+    column-gap: 23px;
+  }
+
+  .root .primary {
+    min-height: 46px;
+    padding: 0.75em 1em;
+  }
+
+  .root .painting {
+    right: -2%;
+    bottom: 11%;
+  }
+
+  .root .draw {
+    top: 1%;
+    right: 2%;
+  }
+}
+
+/* phones: the words stack above the painting */
+
+@media (max-width: 700px) {
+  .root {
+    --hero-measure: 88vw;
+  }
+
+  .root .sea {
+    bottom: -0.5%;
+    left: -25%;
+    width: 132%;
+    height: min(39vw, 220px);
+  }
+
+  .root .dust {
+    top: auto;
+    height: min(85vw, 385px);
+  }
+
+  .root .intro {
+    display: block;
+    padding: 0;
+  }
+
+  .root .wash {
+    bottom: -1%;
+    width: 107%;
+    height: 27%;
+  }
+
+  .root .words {
+    width: 100%;
+    padding: clamp(33px, 8.4vw, 47px) 0 0;
+  }
+
+  .root .title {
+    font-size: var(--name-size, clamp(51px, 15vw, 82px));
+    margin-bottom: 0.3em;
+  }
+
+  .root .lead {
+    max-width: 23em;
+    font-size: clamp(18px, 4.72vw, 22px);
+    line-height: 1.34;
+  }
+
+  .root .lead + .lead {
+    margin-top: 0.56em;
+  }
+
+  .root .actions {
+    gap: 14px 20px;
+    margin-top: 1.3em;
+  }
+
+  .root .primary {
+    padding-inline: 12px;
+  }
+
+  .root .painting {
+    position: relative;
+    right: auto;
+    bottom: auto;
+    width: min(86%, 354px);
+    margin: clamp(14px, 4vw, 27px) auto 0;
+    transform: translateX(7%);
+  }
+
+  .root .draw {
+    top: 2%;
+    right: -3%;
+    font-size: 18px;
+  }
+
+  .root .draw::before {
+    width: 21px;
+    height: 21px;
+  }
+
+  .root .perspective {
+    top: auto;
+    bottom: min(35vw, 153px);
+    left: -2%;
+    width: min(39%, 175px);
+  }
+
+  .root .trail {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .root .primary,
+  .root .primary::after,
+  .root .portrait img,
+  .root .draw::before,
+  .root .draw span,
+  .root .draw svg {
+    transition: none;
+  }
+
+  .root .primary:hover,
+  .root .primary:hover::after {
+    transform: none;
+  }
+}

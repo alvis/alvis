@@ -1,0 +1,222 @@
+.footer {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: linear-gradient(#162747, #113656 55%, #152b47);
+  color: #fff8e9;
+  text-align: left;
+}
+
+/* painted wash and paper grain over the night sky */
+.footer::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background: url('/images/flight/night.webp') center bottom / cover no-repeat;
+  mix-blend-mode: screen;
+  opacity: 0.27;
+}
+
+.footer::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: url('/images/flight/paper.png');
+  mix-blend-mode: soft-light;
+  opacity: 0.16;
+  pointer-events: none;
+}
+
+.footer a:focus-visible,
+.footer button:focus-visible {
+  outline: 2px dashed #ffc597;
+  outline-offset: 5px;
+}
+
+.wrap {
+  position: relative;
+  width: var(
+    --flight-measure,
+    min(100% - 2 * clamp(20px, 8.2vw, 118px), 1360px)
+  );
+  margin-inline: auto;
+}
+
+.night {
+  display: grid;
+  grid-template-columns: 43% 54%;
+  align-items: center;
+  justify-content: space-between;
+  padding: clamp(34px, 4.5vw, 78px) 0 clamp(40px, 5vw, 94px);
+}
+
+.invite {
+  min-width: 0;
+}
+
+.invite .eyebrow {
+  justify-content: flex-start;
+  color: #ffc597;
+}
+
+.plane {
+  width: 2.35em;
+  height: 1.85em;
+  transform: rotate(-10deg);
+}
+
+.invite .heading {
+  margin: 0.53em 0 0.47em;
+}
+
+.invite .heading em {
+  color: #ffc597;
+}
+
+.invite .intro {
+  max-width: 21em;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-start;
+  gap: clamp(16px, 1.9vw, 30px);
+  margin-top: 2em;
+}
+
+.invite .contactPrimary {
+  width: fit-content;
+  border-color: #fbf8ef;
+  background: #fbf8ef;
+  color: var(--flight-ink);
+}
+
+.invite .contactPrimary::after {
+  border-color: #ffe1bc;
+}
+
+.invite .contactInk::after {
+  border-color: #ffe1bc;
+}
+
+.invite .contactInk:hover,
+.write:hover,
+.colophon a:hover {
+  color: #ffc597;
+}
+
+.write {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5em;
+  margin-top: 1.8em;
+  color: inherit;
+  font:
+    400 clamp(17px, 1.3vw, 23px) var(--flight-label),
+    Arial,
+    sans-serif;
+  text-decoration: none;
+}
+
+.colophon {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 18px 0;
+  border-top: 1px solid #eee6cd55;
+  font:
+    500 clamp(16px, 1.29vw, 20px) / 1.25 var(--flight-label),
+    Arial,
+    sans-serif;
+}
+
+.colophon a {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: inherit;
+  text-decoration: none;
+}
+
+.crest {
+  width: clamp(34px, 3.1vw, 50px);
+  height: auto;
+  transform: rotate(-12deg);
+  transition: transform 0.35s;
+}
+
+.colophon a:hover .crest {
+  transform: translate(3px, -4px) rotate(-18deg);
+}
+
+@media (min-width: 701px) and (max-width: 1050px) {
+  .night {
+    grid-template-columns: 42% 55%;
+  }
+
+  .invite .contactPrimary {
+    margin-right: 40%;
+  }
+
+  .invite .heading {
+    font-size: clamp(42px, 5.3vw, 56px);
+  }
+}
+
+@media (max-width: 700px) {
+  .night {
+    display: flex;
+    flex-direction: column-reverse;
+    gap: 30px;
+    padding: 26px 0 54px;
+  }
+
+  .invite {
+    width: 100%;
+    text-align: center;
+  }
+
+  .invite .intro {
+    margin: auto;
+  }
+
+  .invite .eyebrow,
+  .actions {
+    justify-content: center;
+  }
+
+  .actions {
+    gap: 12px 25px;
+  }
+
+  .invite .heading {
+    font-size: clamp(40px, 10.5vw, 54px);
+  }
+
+  .invite .heading em {
+    display: block;
+  }
+
+  .invite .contactPrimary {
+    margin: 0 22% 7px;
+  }
+
+  .invite .write {
+    margin-top: 22px;
+  }
+
+  .crest {
+    width: 31px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .crest {
+    transition: none;
+  }
+}

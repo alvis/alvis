@@ -1,0 +1,73 @@
+.scenery {
+  --art: url('/images/flight/harbour.webp');
+  position: relative;
+  height: clamp(90px, 11vw, 160px);
+  container-type: size;
+  isolation: isolate;
+}
+.scenery[data-scene='forest'],
+.scenery[data-scene='inlet'] {
+  height: clamp(84px, 7.3vw, 130px);
+  margin-bottom: -1px;
+}
+.scenery[data-scene='forest'] {
+  --art: url('/images/flight/forest.webp');
+}
+.scenery[data-scene='inlet'] {
+  --art: url('/images/flight/inlet.webp');
+}
+.scenery:before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--art) center/100% 100% no-repeat;
+  mask-image: linear-gradient(transparent, #000 12%);
+}
+.scenery[data-scene='harbour']:before {
+  mask-image: linear-gradient(transparent, #000 10% 76%, transparent);
+}
+.sun {
+  position: absolute;
+  z-index: -1;
+  transform: translate(-50%, -50%);
+  width: 25.6cqh;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: currentColor;
+  box-shadow: 0 0 23cqh 8cqh color-mix(in srgb, currentColor 44%, transparent);
+}
+.scenery label span {
+  position: absolute;
+  top: 0;
+  transform: translateX(-50%) rotate(-3deg);
+  color: #6e3422;
+  font: 19px/1 var(--flight-hand);
+  white-space: nowrap;
+  text-shadow: 0 1px 4px var(--flight-paper);
+}
+.scenery input {
+  position: absolute;
+  inset: 0 16%;
+  width: 68%;
+  height: 100%;
+  opacity: 0;
+  cursor: ew-resize;
+}
+.scenery:has(:focus-visible) .sun {
+  outline: 2px solid var(--flight-ink);
+  outline-offset: 5px;
+}
+@media (max-width: 680px) {
+  .scenery {
+    --art: url('/images/flight/harbour-small.webp');
+  }
+  .scenery[data-scene='forest'] {
+    --art: url('/images/flight/forest-small.webp');
+  }
+  .scenery[data-scene='inlet'] {
+    --art: url('/images/flight/inlet-small.webp');
+  }
+  .scenery label span {
+    font-size: 16px;
+  }
+}

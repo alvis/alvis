@@ -1,4 +1,4 @@
-import agentsNeed from '#public/images/blog/agents-need.png';
+import agentLoop from './agent-loop.webp';
 
 import type { StaticImageData } from 'next/image';
 
@@ -19,6 +19,8 @@ export interface Essay {
   title: string;
   date: string;
   category: string;
+  /** Broad shelf in the Flight log. The original category remains a related-reading signal. */
+  topic?: 'AI' | 'Building' | 'Design' | 'Life';
   summary: string;
   image: string;
   imageAlt: string;
@@ -39,9 +41,10 @@ const essayCatalog: Essay[] = [
     category: 'Open source',
     summary:
       'Presetter began as a way to stop copying config files. Version 9 turns that small irritation into a clearer system for preserving engineering decisions across projects, packages, and time.',
-    image: '/images/blog/presetter-memory.webp',
+    topic: 'Building',
+    image: '/images/flight/presetter-v9-configuration-with-a-memory.webp',
     imageAlt:
-      'Watercolor study of a quiet engineering workbench, where configuration becomes background infrastructure instead of the work itself.',
+      'Two builders raise a timber frame that reveals what the neighbouring houses share.',
     readingTime: '8 min',
     tags: ['Presetter', 'TypeScript', 'Open source', 'Developer tools'],
     links: [
@@ -170,9 +173,10 @@ pnpm exec presetter bootstrap`,
     category: 'Systems',
     summary:
       'Context shapes decisions, creates leverage, and compounds over time. The next durable AI products will treat context as infrastructure, not prompt decoration.',
-    image: '/images/blog/context-product.png',
+    topic: 'AI',
+    image: '/images/flight/context-layer-is-the-product.webp',
     imageAlt:
-      'Watercolor diagram of overlapping context layers feeding a central decision surface, illustrating context as product infrastructure.',
+      'The red thread of a weaver’s cloth continues through the hills beyond the loom.',
     readingTime: '7 min',
     tags: ['Context', 'AI systems', 'Knowledge work'],
     body: [
@@ -209,9 +213,10 @@ pnpm exec presetter bootstrap`,
     category: 'Agents',
     summary:
       'Agent demos are optimized for spectacle. Production agents need memory boundaries, verifiable action, recovery paths, and a clear theory of when not to act.',
-    image: '/images/blog/agents-need.png',
+    topic: 'AI',
+    image: '/images/flight/why-agent-demos-break-in-production.webp',
     imageAlt:
-      'Watercolor sketch of an agent loop with memory, tools, guardrails, and feedback arrows showing what production agents need beyond the demo.',
+      'A flyer holds a paper plane at the runway as others meet driving rain.',
     readingTime: '8 min',
     tags: ['Agents', 'Reliability', 'Provenance'],
     body: [
@@ -248,9 +253,10 @@ pnpm exec presetter bootstrap`,
     category: 'Product',
     summary:
       'The best tools reduce friction, preserve human taste, and make the work itself more visible than the interface around it.',
-    image: '/images/blog/quiet-useful.png',
+    topic: 'Design',
+    image: '/images/flight/designing-tools-that-disappear-into-the-work.webp',
     imageAlt:
-      'Watercolor study of a workspace where the interface fades into the background and the work itself moves to the foreground.',
+      'In the shade of a wide roof, a designer draws at a desk overlooking the water.',
     readingTime: '6 min',
     tags: ['Design', 'Craft', 'Tools', 'Context'],
     body: [
@@ -291,9 +297,10 @@ pnpm exec presetter bootstrap`,
     category: 'Systems',
     summary:
       'A note on why the apparatus around the model — and not the model itself — has quietly become the substance of intelligent work.',
-    image: '/images/blog/context-harness.webp',
+    topic: 'AI',
+    image: '/images/flight/on-the-context-harness.webp',
     imageAlt:
-      'Diagram of a context harness: tools, memory, retrieval, and instructions arranged around a central model.',
+      'A reader on a rolling ladder picks a single volume from a library at dusk.',
     readingTime: '9 min',
     tags: ['Context harness', 'Agents', 'Philosophy of tools'],
     body: [
@@ -354,9 +361,10 @@ pnpm exec presetter bootstrap`,
     category: 'Notebook',
     summary:
       'The smallest loop that calls a model, dispatches its tools, keeps a memory, and decides when to stop — and what each of those choices is actually saying.',
-    image: '/images/blog/harness-eighty-lines.webp',
+    topic: 'Building',
+    image: '/images/flight/a-harness-in-eighty-lines.webp',
     imageAlt:
-      'Workbench study: a single page of Python, a notebook, and a quiet lamp — the harness on a surface you can read in one sitting.',
+      'A small train approaches the switch where a second track leaves the loop.',
     readingTime: '7 min',
     tags: ['Python', 'Agents', 'Engineering'],
     body: [
@@ -545,9 +553,10 @@ def dispatch(call, tools, policy):
     category: 'Agents',
     summary:
       'The best agents feel like collaborators, not servants. A note on tone, refusal, and the texture of usefulness.',
-    image: '/images/blog/polite-agent.webp',
+    topic: 'AI',
+    image: '/images/flight/the-polite-agent.webp',
     imageAlt:
-      'Watercolor study of an agent loop pausing mid-action — a collaborator weighing whether to speak, defer, or ask.',
+      'A note pinned to a locked gate points to a sunlit entrance next door.',
     readingTime: '12 min',
     tags: ['Agents', 'Tone', 'Refusal'],
     body: [
@@ -569,8 +578,8 @@ def dispatch(call, tools, policy):
       },
       {
         kind: 'figure',
-        src: agentsNeed,
-        alt: 'Watercolor sketch of two figures at a shared workbench, one human, one agent — the agent pausing to listen.',
+        src: agentLoop,
+        alt: 'Five blue dots connected by fine lines, with three forming a loop.',
         caption: 'A collaborator is the loop running with care.',
       },
       {

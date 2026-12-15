@@ -1,0 +1,72 @@
+@font-face {
+  font-family: 'Flight Hand';
+  src: url('/fonts/flight/caveat.woff2') format('woff2');
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Flight Signature';
+  src: url('/fonts/flight/mrssaintdelafield.woff2') format('woff2');
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Flight Body';
+  src: url('/fonts/flight/inter.woff2') format('woff2');
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Flight Display';
+  src: url('/fonts/flight/dmsans.woff2') format('woff2');
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Flight Label';
+  src: url('/fonts/flight/ibmplexsans.woff2') format('woff2');
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Flight Italic';
+  src: url('/fonts/flight/fraunces.woff2') format('woff2');
+  font-display: swap;
+  font-style: italic;
+}
+:root[data-theme='codex'] {
+  --flight-ink: #162747;
+  --flight-rust: #a64b2a;
+  --flight-paper: #f7f1e6;
+  --flight-display: 'Flight Display', Arial, sans-serif;
+  --flight-body: 'Flight Body', Arial, sans-serif;
+  --flight-italic: 'Flight Italic', Georgia, serif;
+  --flight-hand: 'Flight Hand', cursive;
+  --flight-label: 'Flight Label', Arial, sans-serif;
+  --flight-sign: 'Flight Signature', cursive;
+  --font-family-display: var(--flight-display);
+  --font-family-body: var(--flight-body);
+  --font-family-label: var(--flight-label);
+  --font-family-hand: var(--flight-hand);
+}
+body#top {
+  color: var(--flight-ink);
+  background:
+    linear-gradient(#f7f1e6f2, #f7f1e6f2), url('/images/flight/paper.png'),
+    var(--flight-paper);
+  font-family: var(--flight-body);
+  overflow-x: clip;
+}
+:where(a, button, input, summary):focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 4px;
+}
+:where(button, summary, input[type='range']) {
+  cursor: pointer;
+}
+html:has(dialog[open]) {
+  overflow: hidden;
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .page-transition {
+    animation: none;
+  }
+}

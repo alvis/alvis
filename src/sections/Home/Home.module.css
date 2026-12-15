@@ -1,0 +1,507 @@
+.home {
+  overflow-x: clip;
+}
+.home :is(a, summary, button) {
+  touch-action: manipulation;
+}
+.home :is(details, section) {
+  scroll-margin-top: 2rem;
+}
+.home :is(.writing, .story, .projects) h2,
+.journal summary {
+  font: 400 clamp(38px, 4.65vw, 76px)/1.04 var(--flight-display);
+  letter-spacing: -0.055em;
+}
+.home :is(.writing, .story, .projects) h2 em,
+.story i,
+.card blockquote,
+.card time {
+  font-family: var(--flight-italic);
+  font-style: italic;
+  letter-spacing: -0.025em;
+}
+.home :is(.story, .projects) h2 em,
+.story a:hover,
+.projects a:hover,
+.journal a:hover {
+  color: var(--flight-rust);
+}
+.label {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  text-transform: uppercase;
+  font: 15px var(--flight-label);
+  letter-spacing: 0.14em;
+}
+.label span {
+  font-size: 28px;
+}
+.bar,
+.story,
+.projects,
+.journal,
+.cards {
+  width: min(84%, 1320px);
+  margin: auto;
+}
+.bar {
+  width: min(87%, 1350px);
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  padding: clamp(54px, 5.9vw, 92px) 0 clamp(38px, 4vw, 70px);
+  position: relative;
+}
+.bar:before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100vw;
+  top: 0;
+  height: clamp(30px, 3.2vw, 54px);
+  background: url('/images/flight/torn.webp') center/100% 100%;
+  mask-image: linear-gradient(black 55%, transparent);
+}
+.bar a {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 0 13px;
+  align-items: center;
+  padding: 0 7%;
+  font: clamp(18px, 1.8vw, 28px)/1.2 var(--flight-display);
+  letter-spacing: -0.04em;
+}
+.bar a + a {
+  border-left: 1px solid #16274735;
+}
+.bar img {
+  grid-row: span 2;
+  transition: transform 0.25s;
+}
+.bar strong,
+.projects strong {
+  font-weight: 400;
+}
+.bar small {
+  grid-column: 2;
+  font: clamp(13px, 1.05vw, 17px)/1.5 var(--flight-body);
+  letter-spacing: -0.015em;
+}
+.bar a span {
+  grid-area: 1/3;
+  font-size: 17px;
+  color: var(--flight-rust);
+}
+.bar a:hover strong,
+.projects summary:hover strong {
+  color: var(--flight-rust);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .bar a:hover img {
+    transform: rotate(-9deg) scale(1.1);
+  }
+}
+.writing {
+  --shore: clamp(66px, 7vw, 102px);
+  background:
+    linear-gradient(#162747 1%, #16274777 30%, #16274788 75%, #162747 99%),
+    url('/images/flight/night.webp') center/cover;
+  color: var(--flight-paper);
+  padding: clamp(80px, 10vw, 170px) 0;
+  position: relative;
+  mask-image: linear-gradient(black, black), url('/images/flight/deckle.svg');
+  mask-repeat: no-repeat;
+  mask-position: top, bottom;
+  mask-size:
+    100% calc(100% - var(--shore) + 2px),
+    100% var(--shore);
+}
+.cards {
+  display: grid;
+  grid-template-columns: 47% 43%;
+  align-items: center;
+  justify-content: space-between;
+}
+.cards h2 {
+  margin: 20px 0 30px;
+}
+.cards em,
+.cards button[aria-pressed='true'] {
+  color: #ffdda4;
+}
+.cards .label:before {
+  content: '';
+  height: 1px;
+  width: 36px;
+  background: #ffdda4;
+}
+.cards button {
+  display: flex;
+  gap: 1em;
+  align-items: center;
+  text-align: left;
+  width: 100%;
+  font: clamp(22px, 2.05vw, 32px)/1.13 var(--flight-display);
+  padding: 21px 0;
+  letter-spacing: -0.035em;
+  border-top: 1px solid #ffffff4a;
+}
+.cards button:last-of-type {
+  border-bottom: 1px solid #ffffff4a;
+}
+.cards button:hover {
+  color: #ffdda4;
+}
+.cards small {
+  font: 14px var(--flight-label);
+}
+.cards button span {
+  margin-left: auto;
+  opacity: 0.7;
+}
+.cards a,
+.projects a,
+.story p a {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.4em;
+}
+.cards a,
+.projects a {
+  display: inline-block;
+  margin-top: 25px;
+  font: 16px/1.6 var(--flight-body);
+  padding: 6px 0;
+}
+.card {
+  position: relative;
+  display: flex;
+  align-items: start;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: clamp(420px, 39vw, 610px);
+  background: var(--flight-paper);
+  padding: 8%;
+  color: var(--flight-ink);
+  box-shadow: 0 12px 35px #0004;
+}
+.card:before,
+.card:after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: #e4d5bb;
+  transform: rotate(-4deg);
+  box-shadow: 0 6px 24px #0003;
+}
+.card:after {
+  transform: rotate(-2deg);
+  background: #eee3ce;
+}
+.card time {
+  color: var(--flight-rust);
+  font-size: 20px;
+}
+.card blockquote {
+  font-size: clamp(25px, 2.6vw, 42px);
+  line-height: 1.13;
+  margin: 26px 0;
+}
+.card img {
+  width: 100%;
+  mix-blend-mode: multiply;
+}
+.journal {
+  padding: clamp(46px, 5vw, 88px) 0 clamp(84px, 9vw, 144px);
+}
+.journal details,
+.projects details {
+  border-top: 1px solid #16274740;
+}
+.journal summary,
+.projects summary {
+  display: flex;
+  align-items: center;
+  list-style: none;
+  padding: 18px 0;
+  gap: 4%;
+}
+.home summary::-webkit-details-marker {
+  display: none;
+}
+.journal summary:after,
+.projects summary:after {
+  content: '+';
+  margin-left: auto;
+  font: 28px var(--flight-display);
+  color: var(--flight-rust);
+}
+.home :is(.journal, .projects) details[open] summary:after {
+  content: '−';
+}
+.journal small,
+.journal time {
+  font: 16px var(--flight-label);
+  letter-spacing: normal;
+  color: var(--flight-rust);
+}
+.journal li,
+.projects details:last-of-type {
+  border-bottom: 1px solid #16274740;
+}
+.journal li:first-child {
+  border-top: 1px solid #16274740;
+}
+.journal a {
+  display: flex;
+  align-items: center;
+  gap: 4%;
+  font: clamp(20px, 2vw, 32px)/1.25 var(--flight-display);
+  letter-spacing: -0.035em;
+  padding: 17px 0;
+}
+.journal a:after {
+  content: '→';
+  color: var(--flight-rust);
+}
+.journal time {
+  white-space: nowrap;
+  margin-left: auto;
+  color: inherit;
+}
+.story {
+  display: grid;
+  grid-template-columns: 43% 48%;
+  column-gap: 9%;
+  align-items: center;
+  font: clamp(19px, 1.57vw, 26px)/1.53 var(--flight-body);
+  letter-spacing: -0.02em;
+  padding: 0 0 clamp(70px, 8vw, 140px);
+}
+.story:before,
+.projects:before {
+  content: '';
+  display: block;
+  grid-column: 1/-1;
+  height: 54px;
+  background: url('/images/flight/glider.webp') center/100% 100% no-repeat;
+  mask-image: linear-gradient(90deg, transparent, black 7% 93%, transparent);
+  margin-bottom: clamp(52px, 7vw, 120px);
+}
+.story > div {
+  grid-area: 2/2;
+}
+.story .label {
+  color: var(--flight-rust);
+}
+.story h2 {
+  margin: 26px 0 34px;
+}
+.story p + p {
+  margin-top: 0.8em;
+}
+.story figure {
+  grid-area: 2/1;
+  width: 132%;
+  margin-left: -22%;
+  text-align: center;
+}
+.story img {
+  mix-blend-mode: multiply;
+}
+.story figcaption {
+  font: clamp(21px, 2.1vw, 34px) var(--flight-hand);
+  transform: rotate(-4deg);
+  color: var(--flight-rust);
+}
+.sign {
+  display: inline-block;
+  margin-top: 30px;
+  font: 48px var(--flight-sign);
+  letter-spacing: -0.05em;
+  transform: rotate(-5deg);
+}
+.projects {
+  padding-bottom: clamp(48px, 5vw, 96px);
+}
+.projects:before {
+  height: 44px;
+  background-image: url('/images/flight/mail.webp');
+}
+.projects h2 {
+  display: flex;
+  gap: 0.22em;
+  align-items: center;
+  margin-bottom: 54px;
+}
+.projects h2:after {
+  content: '';
+  height: 1px;
+  background: #16274733;
+  flex: 1;
+  margin-left: 3%;
+}
+.projects summary {
+  display: grid;
+  grid-template-columns: 44px 36% 1fr 24px;
+  gap: 2.5%;
+  padding: 29px 0;
+  font: clamp(18px, 1.6vw, 27px)/1.24 var(--flight-body);
+}
+.projects strong {
+  font: clamp(26px, 2.6vw, 40px)/1.16 var(--flight-display);
+  letter-spacing: -0.04em;
+}
+.projects small {
+  display: block;
+  font: clamp(15px, 1.15vw, 18px)/1.4 var(--flight-body);
+  margin-top: 0.3em;
+  letter-spacing: normal;
+}
+.projects details div {
+  max-width: 60ch;
+  font: clamp(18px, 1.5vw, 24px)/1.5 var(--flight-body);
+  margin-left: calc(44px + 2.5%);
+  padding: 0 0 40px;
+}
+.projects details a,
+.more {
+  color: var(--flight-rust);
+}
+@media (max-width: 1050px) {
+  .bar {
+    width: 92%;
+  }
+  .bar a {
+    gap: 0 7px;
+    padding: 0 4%;
+  }
+  .bar img {
+    width: 36px;
+  }
+  .bar a span {
+    display: none;
+  }
+  .cards {
+    grid-template-columns: 46% 46%;
+  }
+}
+@media (max-width: 820px) {
+  .bar {
+    grid-template-columns: repeat(2, 1fr);
+    row-gap: 26px;
+  }
+  .bar a:nth-child(3) {
+    border: none;
+  }
+  .story,
+  .projects,
+  .cards,
+  .journal {
+    width: 88%;
+  }
+  .projects summary {
+    grid-template-columns: 34px 1fr 20px;
+    row-gap: 14px;
+  }
+  .projects summary span {
+    grid-area: 2/2;
+  }
+  .projects summary:after {
+    grid-area: 1/3;
+  }
+  .cards button {
+    font-size: 20px;
+  }
+  .card blockquote {
+    font-size: 24px;
+  }
+}
+@media (max-width: 700px) {
+  .cards,
+  .story {
+    grid-template-columns: 1fr;
+  }
+  .card {
+    margin: 42px auto 0;
+    width: 94%;
+    min-height: 370px;
+  }
+  .card time {
+    font-size: 18px;
+  }
+  .cards button {
+    padding: 14px 0;
+  }
+  .cards h2 {
+    margin: 12px 0 24px;
+  }
+  .story {
+    font-size: 18px;
+  }
+  .story h2 {
+    margin: 18px 0 25px;
+  }
+  .story > div {
+    grid-area: auto;
+  }
+  .story figure {
+    grid-area: auto;
+    width: 108%;
+    margin: 32px 0 0 -4%;
+  }
+  .story:before {
+    background-image: url('/images/flight/glider-small.webp');
+  }
+  .projects:before {
+    height: 30px;
+    background-size: auto 100%;
+  }
+  .journal a {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    row-gap: 8px;
+  }
+  .journal a:after {
+    grid-area: 1/2;
+  }
+  .journal time {
+    margin: 0;
+    font-size: 14px;
+  }
+  .journal small {
+    font-size: 14px;
+  }
+  .journal summary {
+    gap: 18px;
+  }
+  .projects h2 {
+    margin-bottom: 26px;
+  }
+  .projects details div {
+    margin: 0;
+  }
+  .projects summary span {
+    font-style: italic;
+    font-family: var(--flight-italic);
+  }
+}
+@media (max-width: 485px) {
+  .bar a {
+    grid-template-columns: 28px 1fr;
+    font-size: clamp(15px, 4.05vw, 20px);
+    padding: 0 3%;
+    gap: 2px 6px;
+  }
+  .bar small {
+    font-size: 12px;
+  }
+  .bar img {
+    width: 27px;
+  }
+  .projects h2 {
+    display: block;
+  }
+}

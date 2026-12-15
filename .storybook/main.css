@@ -1,4 +1,5 @@
 @import '../src/styles/globals.css';
+@import '../src/styles/flight.css';
 
 /* Font-stack fallbacks for Storybook — next/font and @fontsource imports
    may not resolve identically here, so we declare CSS-only chains that

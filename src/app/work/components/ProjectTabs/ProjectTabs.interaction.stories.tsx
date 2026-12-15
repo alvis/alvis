@@ -48,9 +48,14 @@ export const FiltersByTab: Story = {
     });
     await expect(tab).toHaveAttribute('href', `#project-${target.slug}`);
 
+    // Keep native fragment navigation from unloading the browser test frame.
+    // Resolve the clicked link against the actual rendered article below.
+    tab.addEventListener('click', (event) => event.preventDefault(), {
+      once: true,
+    });
     await userEvent.click(tab);
 
-    const article = canvasElement.querySelector(`#project-${target.slug}`);
+    const article = canvasElement.querySelector(tab.getAttribute('href') ?? '');
     await expect(article).not.toBeNull();
     await expect(article?.tagName.toLowerCase()).toBe('article');
   },

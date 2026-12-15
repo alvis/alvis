@@ -5,6 +5,9 @@ import { essays } from './essays';
 describe('essays', () => {
   it('leads with the current Presetter v9 release story', () => {
     const latest = essays[0];
+    if (!latest) {
+      throw new Error('Expected a published essay');
+    }
 
     expect(latest.slug).toBe('presetter-v9-configuration-with-a-memory');
     expect(latest.body.some((block) => block.kind === 'code')).toBe(true);

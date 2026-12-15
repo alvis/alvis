@@ -1,46 +1,51 @@
 import { renderToStaticMarkup } from 'react-dom/server';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 
 import { Landing } from './index';
 
+const { pathname } = vi.hoisted(() => ({ pathname: vi.fn(() => '/blog') }));
+vi.mock('next/navigation', () => ({ usePathname: pathname }));
+
 describe('layout:Landing', () => {
-  it('should end every route with the site footer', () => {
+  it('provides a skip link, the flight route and both social profiles', () => {
     const html = renderToStaticMarkup(
       <Landing>
-        <main>Page content</main>
+        <main id="main-content">Hello</main>
       </Landing>,
     );
-
-    expect(html).toContain('<footer');
-    expect(html).toContain('Context for AI. Purpose for humans.');
-    expect(html).not.toContain('site-footer-kinetic');
-    expect(html).toContain('data-footer-separator="split-fold"');
-    expect(html).toContain('data-section-separator="soft-ridge"');
-  });
-
-  it('should let keyboard users skip to route content', () => {
-    const html = renderToStaticMarkup(
-      <Landing>
-        <main id="main-content">Page content</main>
-      </Landing>,
-    );
-
     expect(html).toContain('href="#main-content"');
-    expect(html).toContain('Skip to content');
+    for (const href of [
+      '/#story',
+      '/#random',
+      '/blog',
+      '/#projects',
+      '/#contact',
+      'https://x.com/alvvst',
+      'https://github.com/alvis',
+    ]) {
+      expect(html).toContain('href="' + href + '"');
+    }
+    expect(html).toContain('aria-current="page"');
   });
-
-  it('should load only the font families used by the released theme', () => {
+  it('keeps secondary routes discoverable from the journal', () => {
     const html = renderToStaticMarkup(
       <Landing>
-        <main>Page content</main>
+        <main>Journal</main>
       </Landing>,
     );
-
-    expect(html).toContain('family=Fraunces');
-    expect(html).toContain('family=Source+Serif+4');
-    expect(html).toContain('family=Caveat');
-    expect(html).toContain('family=IBM+Plex+Mono');
-    expect(html).toContain('family=Source+Sans+3');
-    expect(html).not.toContain('family=Gloock');
+    expect(html).toContain('<footer');
+    for (const href of ['/now', '/work', '/about']) {
+      expect(html).toContain('href="' + href + '"');
+    }
+  });
+  it('leaves room for the interactive footer on the homepage', () => {
+    pathname.mockReturnValueOnce('/').mockReturnValueOnce('/');
+    const html = renderToStaticMarkup(
+      <Landing>
+        <main>Home</main>
+        <footer>Contact</footer>
+      </Landing>,
+    );
+    expect(html.match(/<footer/g)).toHaveLength(1);
   });
 });

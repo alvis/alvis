@@ -1,6 +1,5 @@
 import Image from 'next/image';
 
-import { Header } from '#components';
 import me from '#public/images/profile/me-philosophical.webp';
 
 import type { Metadata } from 'next';
@@ -99,111 +98,108 @@ const AboutInvitation: FC = () => (
 /** about page */
 export default (function AboutPage() {
   return (
-    <>
-      <Header />
-      <main
-        className="relative isolate overflow-hidden"
-        id="main-content"
-        tabIndex={-1}>
-        <div aria-hidden="true" className="section-wash section-wash-left" />
-        <section className="site-shell grid gap-10 py-12 md:py-18 lg:grid-cols-[minmax(0,1fr)_360px] lg:items-end">
-          <div>
-            <p className="eyebrow mb-6">About</p>
-            <h1 className="page-title max-w-3xl text-[2.4rem] leading-[1.02] font-medium text-balance sm:text-6xl">
-              I am trying to build the <em>human interface</em> for a better
-              future.
-            </h1>
-            <p className="mt-6 max-w-2xl text-xl leading-8">
-              I am Alvis Tang: an AI founder, mathematician, and product thinker
-              working on systems that help people remember what matters, act
-              with clarity, and keep meaning inside increasingly automated work.
-            </p>
+    <main
+      className="relative isolate overflow-hidden"
+      id="main-content"
+      tabIndex={-1}>
+      <div aria-hidden="true" className="section-wash section-wash-left" />
+      <section className="site-shell grid gap-10 py-12 md:py-18 lg:grid-cols-[minmax(0,1fr)_360px] lg:items-end">
+        <div>
+          <p className="eyebrow mb-6">About</p>
+          <h1 className="page-title max-w-3xl text-[2.4rem] leading-[1.02] font-medium text-balance sm:text-6xl">
+            I am trying to build the <em>human interface</em> for a better
+            future.
+          </h1>
+          <p className="mt-6 max-w-2xl text-xl leading-8">
+            I am Alvis Tang: an AI founder, mathematician, and product thinker
+            working on systems that help people remember what matters, act
+            with clarity, and keep meaning inside increasingly automated work.
+          </p>
+        </div>
+        <div className="relative mx-auto w-full max-w-[340px]">
+          <div className="portrait-plate">
+            <Image
+              priority
+              alt="Watercolor portrait of Alvis reading and thinking"
+              className="relative z-10 h-auto w-full drop-shadow-[0_30px_50px_rgba(30,38,58,0.18)]"
+              height={600}
+              placeholder="blur"
+              sizes="(max-width: 768px) 90vw, 360px"
+              src={me}
+              width={400}
+            />
+            <span aria-hidden="true" className="portrait-frame" />
+            <span aria-hidden="true" className="portrait-reg portrait-reg--tl" />
+            <span aria-hidden="true" className="portrait-reg portrait-reg--tr" />
+            <span aria-hidden="true" className="portrait-reg portrait-reg--bl" />
+            <span aria-hidden="true" className="portrait-reg portrait-reg--br" />
           </div>
-          <div className="relative mx-auto w-full max-w-[340px]">
-            <div className="portrait-plate">
-              <Image
-                priority
-                alt="Watercolor portrait of Alvis reading and thinking"
-                className="relative z-10 h-auto w-full drop-shadow-[0_30px_50px_rgba(30,38,58,0.18)]"
-                height={600}
-                placeholder="blur"
-                sizes="(max-width: 768px) 90vw, 360px"
-                src={me}
-                width={400}
-              />
-              <span aria-hidden="true" className="portrait-frame" />
-              <span aria-hidden="true" className="portrait-reg portrait-reg--tl" />
-              <span aria-hidden="true" className="portrait-reg portrait-reg--tr" />
-              <span aria-hidden="true" className="portrait-reg portrait-reg--bl" />
-              <span aria-hidden="true" className="portrait-reg portrait-reg--br" />
-            </div>
-            <span aria-hidden="true" className="project-plate-note ml-[6%]">
-              sketched from life
+          <span aria-hidden="true" className="project-plate-note ml-[6%]">
+            sketched from life
+          </span>
+        </div>
+      </section>
+
+      <section className="section-transition section-transition-raised relative overflow-visible border-y border-(--color-rule) bg-(--color-paper-raised)/64 py-12 md:py-16">
+        <div className="site-shell grid gap-8 lg:grid-cols-[0.6fr_1fr]">
+          <div>
+            <h2 className="text-4xl leading-[1.08] font-medium sm:text-5xl">
+              The through-line is making complex systems usable without
+              making them shallow.
+            </h2>
+            <span aria-hidden="true" className="project-plate-note mt-4">
+              context, again.
             </span>
           </div>
-        </section>
-
-        <section className="section-transition section-transition-raised relative overflow-visible border-y border-(--color-rule) bg-(--color-paper-raised)/64 py-12 md:py-16">
-          <div className="site-shell grid gap-8 lg:grid-cols-[0.6fr_1fr]">
-            <div>
-              <h2 className="text-4xl leading-[1.08] font-medium sm:text-5xl">
-                The through-line is making complex systems usable without
-                making them shallow.
-              </h2>
-              <span aria-hidden="true" className="project-plate-note mt-4">
-                context, again.
-              </span>
-            </div>
-            <div className="space-y-6 text-xl leading-8">
-              <p>
-                I like the territory between proof and prototype: the moment
-                where an idea is precise enough to test but still alive enough
-                to surprise you. That is where I find most of my energy as a
-                founder.
-              </p>
-              <p>
-                The work I keep returning to is context. Not context as a longer
-                prompt, but as the living substrate of useful intelligence:
-                memory, provenance, accountability, timing, taste, and the human
-                reasons behind action.
-              </p>
-              <p>
-                I care about AI because it can become a leverage layer for human
-                purpose. I am cautious about it for the same reason. Tools that
-                can act for us need to be designed with a deeper respect for
-                authorship, trust, and the shape of meaningful work.
-              </p>
-            </div>
+          <div className="space-y-6 text-xl leading-8">
+            <p>
+              I like the territory between proof and prototype: the moment
+              where an idea is precise enough to test but still alive enough
+              to surprise you. That is where I find most of my energy as a
+              founder.
+            </p>
+            <p>
+              The work I keep returning to is context. Not context as a longer
+              prompt, but as the living substrate of useful intelligence:
+              memory, provenance, accountability, timing, taste, and the human
+              reasons behind action.
+            </p>
+            <p>
+              I care about AI because it can become a leverage layer for human
+              purpose. I am cautious about it for the same reason. Tools that
+              can act for us need to be designed with a deeper respect for
+              authorship, trust, and the shape of meaningful work.
+            </p>
           </div>
-        </section>
+        </div>
+      </section>
 
-        <section className="section-transition section-transition-paper site-shell relative overflow-visible py-12 md:py-18">
-          <div className="divide-y divide-(--color-rule) border-y border-(--color-rule)">
-            {chapters.map((chapter, index) => (
-              <article
-                className="grid gap-4 py-7 md:grid-cols-[10rem_minmax(0,1fr)]"
-                key={chapter.label}>
-                <p className="label-caps text-(--color-mute-strong)">
-                  <span className="text-(--color-accent)">0{index + 1}</span>
-                  {' · '}
-                  {chapter.label}
+      <section className="section-transition section-transition-paper site-shell relative overflow-visible py-12 md:py-18">
+        <div className="divide-y divide-(--color-rule) border-y border-(--color-rule)">
+          {chapters.map((chapter, index) => (
+            <article
+              className="grid gap-4 py-7 md:grid-cols-[10rem_minmax(0,1fr)]"
+              key={chapter.label}>
+              <p className="label-caps text-(--color-mute-strong)">
+                <span className="text-(--color-accent)">0{index + 1}</span>
+                {' · '}
+                {chapter.label}
+              </p>
+              <div>
+                <h2 className="max-w-3xl text-3xl leading-tight font-medium">
+                  {chapter.title}
+                </h2>
+                <p className="mt-3 max-w-3xl text-lg leading-8">
+                  {chapter.body}
                 </p>
-                <div>
-                  <h2 className="max-w-3xl text-3xl leading-tight font-medium">
-                    {chapter.title}
-                  </h2>
-                  <p className="mt-3 max-w-3xl text-lg leading-8">
-                    {chapter.body}
-                  </p>
-                </div>
-              </article>
-            ))}
-          </div>
-        </section>
+              </div>
+            </article>
+          ))}
+        </div>
+      </section>
 
-        <FounderProof />
-        <AboutInvitation />
-      </main>
-    </>
+      <FounderProof />
+      <AboutInvitation />
+    </main>
   );
 } satisfies FC);
