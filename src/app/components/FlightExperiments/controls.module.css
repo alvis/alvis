@@ -1,0 +1,130 @@
+/* shared call-to-action vocabulary for the flight sections */
+
+.label {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--flight-rust);
+  font:
+    600 clamp(12px, 0.99vw, 16px) / 1.4 var(--flight-label),
+    Arial,
+    sans-serif;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+}
+
+.heading {
+  margin: 0.5em 0 0.4em;
+  color: inherit;
+  font:
+    400 clamp(46px, 4.6vw, 75px) / 1.02 var(--flight-display),
+    Arial,
+    sans-serif;
+  letter-spacing: -0.034em;
+  text-wrap: balance;
+}
+
+.heading em {
+  color: var(--flight-rust);
+  font-family: var(--flight-italic), Georgia, serif;
+  font-style: italic;
+}
+
+.body {
+  margin: 0;
+  font:
+    400 clamp(17px, 1.42vw, 23px) / 1.62 var(--flight-body),
+    Georgia,
+    serif;
+}
+
+.body + .body {
+  margin-top: 0.75em;
+}
+
+.icon {
+  display: inline-block;
+  flex: none;
+  width: 1.1em;
+  height: 1.1em;
+}
+
+.action {
+  display: inline-flex;
+  align-items: center;
+  color: inherit;
+  font:
+    500 clamp(16px, 1.29vw, 20px) / 1.25 var(--flight-label),
+    Arial,
+    sans-serif;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.action:focus-visible {
+  outline: 2px dashed var(--flight-rust);
+  outline-offset: 5px;
+}
+
+.primary {
+  position: relative;
+  isolation: isolate;
+  gap: 0.42em;
+  min-height: 50px;
+  padding: 0.82em 1.25em;
+  border: 1px solid var(--flight-ink);
+  background: var(--flight-ink);
+  color: #fffaf1;
+  transition:
+    transform 0.3s,
+    background 0.3s;
+}
+
+.primary::after {
+  content: '';
+  position: absolute;
+  inset: 3px -5px -5px 3px;
+  z-index: -1;
+  border: 1px solid var(--flight-ink);
+  transition: transform 0.3s;
+}
+
+.primary:hover {
+  background: #244664;
+  transform: translate(3px, 3px);
+}
+
+.primary:hover::after {
+  transform: translate(-3px, -3px);
+}
+
+.ink {
+  position: relative;
+  gap: 0.58em;
+  width: fit-content;
+  min-height: 44px;
+  border: 0;
+  background: none;
+  padding: 0;
+}
+
+.ink::after {
+  content: '';
+  position: absolute;
+  right: 0;
+  bottom: 6px;
+  left: 0;
+  border-bottom: 1px solid var(--flight-rust);
+  transform: rotate(-1.4deg);
+}
+
+.ink:hover {
+  color: var(--flight-rust);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .primary,
+  .primary::after {
+    transition: none;
+  }
+}
