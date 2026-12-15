@@ -1,0 +1,190 @@
+/* ink-on-paper tabs with a sliding marker. the tablist sits above a hairline
+   that spans the whole bar; the marker (a rust rule with a dot) rides on it */
+
+.bar {
+  position: relative;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: clamp(24px, 3vw, 50px) 0 18px;
+}
+
+.bar::before {
+  content: '';
+  position: absolute;
+  inset: auto 0 15px;
+  height: 1px;
+  background: color-mix(in srgb, var(--ink) 22%, transparent);
+}
+
+.list {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: clamp(14px, 2.7vw, 42px);
+  max-width: 100%;
+  padding: 0 0 15px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.list::-webkit-scrollbar {
+  display: none;
+}
+
+.tab {
+  position: relative;
+  flex: none;
+  min-height: 42px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  font:
+    600 clamp(12px, 1vw, 15px) var(--label),
+    system-ui,
+    sans-serif;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  cursor: pointer;
+  outline-offset: -2px;
+}
+
+.tab[aria-selected='true'] {
+  color: var(--rust);
+}
+
+.tab[aria-selected='false']:hover::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 -1px;
+  height: 2px;
+  background: var(--rust);
+  opacity: 0.38;
+}
+
+.symbol {
+  display: inline-block;
+  margin-right: 0.42em;
+  font:
+    normal 21px/1 Georgia,
+    serif;
+  vertical-align: -0.08em;
+}
+
+.count {
+  margin-left: 0.5em;
+  font: 500 0.77em var(--mono);
+  letter-spacing: 0;
+  vertical-align: super;
+}
+
+.runway {
+  position: absolute;
+  bottom: 14px;
+  left: var(--marker, 0);
+  width: var(--span, 0);
+  height: 2px;
+  background: var(--rust);
+  opacity: 0;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+.list[data-ready='true'] .runway {
+  opacity: 1;
+}
+
+.runway::after {
+  content: '';
+  position: absolute;
+  top: -2px;
+  left: 50%;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--rust);
+  transform: translateX(-50%);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .runway {
+    transition:
+      left 0.45s cubic-bezier(0.2, 0.8, 0.25, 1),
+      width 0.32s;
+  }
+}
+
+.status {
+  margin: 0;
+  padding-bottom: 15px;
+  color: var(--rust);
+  font: normal 14px var(--mono);
+  white-space: nowrap;
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (max-width: 720px) {
+  .bar {
+    margin: 13px 0 7px;
+  }
+
+  /* the live count stays for screen readers but leaves the small layout */
+  .status {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .symbol {
+    display: none;
+  }
+
+  .list {
+    width: 100%;
+    gap: 8px;
+    justify-content: space-between;
+  }
+
+  .tab {
+    min-height: 46px;
+    font-size: clamp(12px, 3.3vw, 14px);
+    letter-spacing: 0.025em;
+  }
+
+  .count {
+    margin-left: 3px;
+    font-size: 10px;
+  }
+}
+
+@media (max-width: 369px) {
+  .list {
+    gap: 5px;
+  }
+
+  .tab {
+    font-size: 14px;
+    letter-spacing: 0;
+    text-transform: none;
+  }
+
+  .count {
+    margin-left: 2px;
+  }
+}

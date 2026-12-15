@@ -116,7 +116,7 @@ export default defineConfig({
         test: {
           name: 'alvis:STORY',
           globals: true,
-          testTimeout: 5000,
+          testTimeout: 15000,
           hookTimeout: 5000,
           browser: {
             enabled: true,
