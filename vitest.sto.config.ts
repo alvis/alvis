@@ -2,9 +2,9 @@ import { resolve } from 'node:path';
 
 import { storybookTest } from '@storybook/addon-vitest/vitest-plugin';
 import { playwright } from '@vitest/browser-playwright';
-import { defineConfig  } from 'vitest/config';
+import { defineConfig } from 'vitest/config';
 
-import type {Plugin} from 'vitest/config';
+import type { Plugin } from 'vitest/config';
 
 /**
  * Storybook interaction-test runner for `alvis`.
@@ -46,9 +46,10 @@ function patchVirtualNextImageDefault(): Plugin {
     name: 'alvis:patch-virtual-next-image-default',
     enforce: 'post',
     /**
-     *
-     * @param code
-     * @param id
+     * Unwrap the image export only in the Next mock.
+     * @param code virtual module source
+     * @param id Vite module identifier
+     * @returns the patched module or null to leave it unchanged
      */
     transform(code, id) {
       if (!id.includes('virtual:next/image')) {
@@ -83,14 +84,11 @@ export default defineConfig({
      * Suppress `act()` warnings that are known false positives in the
      * browser runner. Storybook itself disables these in its renderer;
      * we mirror that here so noisy stderr doesn't drown real failures.
-     * @param log - The captured log line.
-     * @param type - Whether the line came from stdout or stderr.
+     * @param log The captured log line.
+     * @param type Whether the line came from stdout or stderr.
      * @returns `false` to suppress, `undefined` to allow the log through.
      */
-    onConsoleLog(
-      log: string,
-      type: 'stdout' | 'stderr',
-    ): boolean | undefined {
+    onConsoleLog(log: string, type: 'stdout' | 'stderr'): boolean | undefined {
       if (type === 'stderr') {
         if (log.includes('inside a test was not wrapped in act')) {
           return false;
@@ -102,7 +100,6 @@ export default defineConfig({
 
       return undefined;
     },
-    include: ['src/**/*.stories.@(ts|tsx)'],
     projects: [
       {
         extends: true,
