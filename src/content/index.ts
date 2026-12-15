@@ -2,11 +2,9 @@ import { products } from './products';
 
 export { products };
 export type { ContentBlock, Essay } from './essays';
-export type { EssaySection, RelatedEssay } from './navigation';
-export { getAssetKey, getEssayThumbPath } from './assets';
+export type { RelatedEssay } from './navigation';
 export { essays } from './essays';
 export {
-  getEssayReadingStops,
   getRelatedEssays,
   getSectionAnchor,
   OPENING_ANCHOR,
