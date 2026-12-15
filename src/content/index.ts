@@ -1,3 +1,6 @@
+import { products } from './products';
+
+export { products };
 export type { ContentBlock, Essay } from './essays';
 export type { EssaySection, RelatedEssay } from './navigation';
 export { getAssetKey, getEssayThumbPath } from './assets';
@@ -16,7 +19,8 @@ export interface Project {
   status: string;
   kind: string;
   summary: string;
-  thesis: string;
+  question: string;
+  illustration?: string;
   details: string[];
   proof: Array<{ label: string; value: string }>;
   links: Array<{ href: string; label: string }>;
@@ -25,13 +29,13 @@ export interface Project {
 export const projects: [Project, ...Project[]] = [
   {
     slug: 'contexta',
-    name: 'Contexta',
-    status: 'Primary company',
-    kind: 'Context-aware AI infrastructure',
+    illustration: '/images/flight/on-the-context-harness.webp',
+    name: products.contexta.name,
+    status: 'Building',
+    kind: 'Memory for AI',
     summary:
-      'A system for giving AI agents durable working memory, provenance, and context that can be inspected, updated, and trusted.',
-    thesis:
-      'Context should be treated as a first-class product surface: versioned, attributable, recoverable, and useful across the whole lifecycle of work.',
+      'On Monday we agreed on a price. On Friday we changed it. When an AI teammate reads both sets of notes, I want it to know which price to quote, who changed it and why.',
+    question: 'Which decision still stands?',
     details: [
       'Designing memory structures that separate facts, preferences, decisions, tasks, and unresolved assumptions.',
       'Exploring interfaces that let people see why an agent believes something before they let it act.',
@@ -39,37 +43,38 @@ export const projects: [Project, ...Project[]] = [
     ],
     proof: [
       {
-        label: 'Who it is for',
+        label: 'Who it’s for',
         value:
-          'Product and operations teams delegating recurring, high-context work to AI agents.',
+          'Teams whose customer decisions are scattered across meetings, documents and messages.',
       },
       {
-        label: 'What exists now',
+        label: 'Where it stands',
         value:
-          'The inspectable memory and provenance layer is in active product development.',
+          'I’m building a memory that lets a teammate check the source and see what changed.',
       },
       {
-        label: 'Next proof',
+        label: 'What I’d like to try',
         value:
-          'Take one real workflow from briefing to action while a human can inspect what the agent knew and why it acted.',
+          'Follow one brief all the way to a decision and trace it back to the evidence.',
       },
     ],
     links: [
+      { href: products.contexta.url, label: products.contexta.visit },
       {
         href: 'mailto:alvis@hilbert.space?subject=Contexta%20design%20partner',
-        label: 'Bring a design-partner workflow',
+        label: 'Try it with your team',
       },
     ],
   },
   {
     slug: 'amino-ai',
-    name: 'Amino.ai',
+    illustration: '/images/flight/the-polite-agent.webp',
+    name: products.amino.name,
     status: 'Exploring',
-    kind: 'AI-native workflow and virtual employees',
+    kind: 'AI teammates',
     summary:
-      'An exploration of virtual employees: agents that can own bounded work, report progress, ask for judgment, and improve through feedback.',
-    thesis:
-      'The future of work is not just automation. It is a new organizational interface where software can hold responsibility without erasing human purpose.',
+      'Imagine a customer asks for a refund. I’d like a teammate to check the policy and prepare the payment. If the amount is above the limit we agreed, I want the final click.',
+    question: 'When should a teammate ask?',
     details: [
       'Mapping what a virtual employee must know before it can responsibly perform a role.',
       'Testing workflow primitives for delegation, review, escalation, and memory.',
@@ -77,22 +82,23 @@ export const projects: [Project, ...Project[]] = [
     ],
     proof: [
       {
-        label: 'Who it is for',
+        label: 'Who it’s for',
         value:
-          'Teams testing where an AI collaborator can own work without hiding uncertainty.',
+          'People who want to hand off a recurring task while keeping a say in the exceptions.',
       },
       {
-        label: 'What exists now',
+        label: 'Where it stands',
         value:
-          'Workflow primitives under test: delegation, review, escalation, feedback, and memory.',
+          'I’m testing what a teammate should remember, when to pause and how to report back.',
       },
       {
-        label: 'Next proof',
+        label: 'What I’d like to try',
         value:
-          'Carry one bounded role from a clear brief through review, escalation, and accountable completion.',
+          'Give a teammate a complete job and see where a person still has to step in.',
       },
     ],
     links: [
+      { href: products.amino.url, label: products.amino.visit },
       {
         href: 'mailto:alvis@hilbert.space?subject=Amino.ai',
         label: 'Ask about Amino.ai',
@@ -101,13 +107,13 @@ export const projects: [Project, ...Project[]] = [
   },
   {
     slug: 'work-for-future',
-    name: 'Work for Future',
+    illustration: '/images/flight/context-layer-is-the-product.webp',
+    name: products.future.name,
     status: 'Researching',
-    kind: 'Purpose, careers, and future-of-work systems',
+    kind: 'Career discovery',
     summary:
-      'A research and product thread about meaningful work, career agency, and the tools people need to shape better futures.',
-    thesis:
-      'If AI changes the price of execution, the scarce resource becomes direction: what people choose to build, why it matters, and how work remains humane.',
+      'Suppose you want cleaner rivers. You might write software, organise volunteers or study water quality. I want you to be able to start with the river and work backwards to a job.',
+    question: 'What if you chose the problem first?',
     details: [
       'Writing about the tension between automation and purpose.',
       'Collecting patterns for career systems that help people compound taste, skill, and agency.',
@@ -115,22 +121,23 @@ export const projects: [Project, ...Project[]] = [
     ],
     proof: [
       {
-        label: 'Who it is for',
+        label: 'Who it’s for',
         value:
-          'People who want career decisions to account for purpose, fit, and long-term agency.',
+          'Anyone who knows what they care about but doesn’t know what job to search for.',
       },
       {
-        label: 'What exists now',
+        label: 'Where it stands',
         value:
-          'A research and product thesis connecting meaningful work, career context, and human authorship.',
+          'I’m studying how people choose work and how that choice changes as more tasks become automated.',
       },
       {
-        label: 'Next proof',
+        label: 'What I’d like to try',
         value:
-          'Turn purpose matching from a broad ideal into one testable decision surface.',
+          'Help someone compare two real roles by the difference they could make in each.',
       },
     ],
     links: [
+      { href: products.future.url, label: products.future.visit },
       {
         href: 'mailto:alvis@hilbert.space?subject=Work%20for%20Future',
         label: 'Collaborate',
@@ -139,13 +146,14 @@ export const projects: [Project, ...Project[]] = [
   },
   {
     slug: 'presetter',
-    name: 'Presetter',
+    illustration:
+      '/images/flight/presetter-v9-configuration-with-a-memory.webp',
+    name: products.presetter.name,
     status: 'Shipped',
-    kind: 'Open-source developer infrastructure',
+    kind: 'Open source',
     summary:
-      'A configuration system for TypeScript projects and monorepos that keeps shared engineering decisions composed, reviewable, and current.',
-    thesis:
-      'The point is not fewer config files. It is fewer unexplained decisions.',
+      'I kept copying the same settings from one TypeScript project to another. Six months later I could remember the exception, but rarely the reason. Presetter gives those shared decisions a home.',
+    question: 'Why did we set it up that way?',
     details: [
       'Version 9 gives the preset ecosystem one public namespace and a stricter modern baseline.',
       'Runtime, Storybook, and monorepo presets turn repeated setup into explicit composition.',
@@ -153,42 +161,42 @@ export const projects: [Project, ...Project[]] = [
     ],
     proof: [
       {
-        label: 'Who it is for',
+        label: 'Who it’s for',
         value:
-          'TypeScript teams maintaining consistent decisions across projects, packages, and time.',
+          'Teams that want to share TypeScript settings across repositories without copying them.',
       },
       {
-        label: 'What exists now',
+        label: 'Where it stands',
         value:
-          'A public CLI, scoped preset ecosystem, v9 release, migration guide, and production release pipeline.',
+          'Version 9 ships with a command-line tool, presets and a migration guide.',
       },
       {
-        label: 'Next proof',
+        label: 'What I’d like to try',
         value:
-          'Make each upgrade read like a reviewed decision instead of another copied configuration file.',
+          'Make it easy to review exactly which decisions an upgrade changes.',
       },
     ],
     links: [
-      { href: 'https://presetter.dev/', label: 'Explore Presetter' },
+      { href: products.presetter.url, label: products.presetter.visit },
       {
         href: 'https://github.com/alvis/presetter',
         label: 'Explore the repository',
       },
       {
-        href: '/thinking/presetter-v9-configuration-with-a-memory',
+        href: '/blog/presetter-v9-configuration-with-a-memory',
         label: 'Read the v9 field note',
       },
     ],
   },
   {
     slug: 'field-notes',
+    illustration: '/images/flight/why-agent-demos-break-in-production.webp',
     name: 'Field Notes',
     status: 'Publishing',
     kind: 'Essays, diagrams, and prototypes',
     summary:
-      'A public notebook for mathematics, complexity science, design, architecture, and the emotional texture of building.',
-    thesis:
-      'Serious technical work benefits from a more humane public surface: precise enough to be useful and personal enough to be remembered.',
+      'Writing is where I find the gaps in an idea. The Flight log is my public notebook of essays, diagrams and small experiments with code.',
+    question: 'Can I explain it to someone else?',
     details: [
       'Short essays on agent reliability, context systems, and product taste.',
       'Visual diagrams for ideas that are easier to understand spatially than verbally.',
@@ -196,40 +204,52 @@ export const projects: [Project, ...Project[]] = [
     ],
     proof: [
       {
-        label: 'Who it is for',
+        label: 'Who it’s for',
         value:
-          'Builders who want the engineering argument and the human stakes in the same notebook.',
+          'People who like seeing the reasoning behind a piece of software.',
       },
       {
-        label: 'What exists now',
+        label: 'Where it stands',
         value:
-          'Seven public essays spanning agent reliability, context systems, product craft, and open source.',
+          'Essays on building AI teammates, designing tools and maintaining open source.',
       },
       {
-        label: 'Next proof',
+        label: 'What I’d like to try',
         value:
-          'Keep translating the thesis into code, diagrams, and claims that can be tested in public.',
+          'Find more ways to let readers try an idea for themselves, like the paper plane experiment.',
       },
     ],
-    links: [{ href: '/thinking', label: 'Read essays' }],
+    links: [{ href: '/blog', label: 'Read essays' }],
   },
 ];
+
+// The question opens the Now entry and doubles as the note beside the portrait.
+export const currentQuestion =
+  'How much should an AI teammate decide on its own?';
 
 export const currentFocus = [
   {
     label: 'Building',
-    body: 'Contexta: context infrastructure for agents that need memory, provenance, and accountable action.',
+    body: 'In Contexta I’m following one decision from a meeting into a document and on to the task it changes. I want to be able to trace the whole journey backwards.',
+    href: '/work#project-contexta',
+    link: 'Inside Contexta',
   },
   {
     label: 'Testing',
-    body: 'AI-native workflows where virtual employees can own bounded work without hiding uncertainty from humans.',
+    body: 'At Amino.ai I’m interested in the pause before an agent acts. A draft can wait. A payment might need approval. How does a teammate learn the difference?',
+    href: '/work#project-amino-ai',
+    link: 'Meet Amino',
   },
   {
     label: 'Writing',
-    body: 'A thesis on meaningful work after automation: how people keep authorship when execution becomes abundant.',
+    body: 'If a tool gives you an hour back, who gets to decide what fills it? That’s the question behind my notes on work and automation.',
+    href: '/blog',
+    link: 'Read the Flight log',
   },
   {
     label: 'Learning',
-    body: 'Complexity science, organizational design, proof systems, and architectural spaces that make thought feel embodied.',
+    body: 'I keep coming back to complexity science and the design of teams. I’m curious about how a small change in the way two people work together scales across a company.',
+    href: '/#random',
+    link: 'Visit Random Studio',
   },
 ];

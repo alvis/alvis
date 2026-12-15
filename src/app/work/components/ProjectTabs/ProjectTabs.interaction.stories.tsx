@@ -21,7 +21,7 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 /**
- * Clicking a project tab in the sidebar navigates the in-page anchor
+ * Clicking a project tab in the index navigates the in-page anchor
  * to the corresponding detail article. This verifies the selector nav
  * exposes accessible links and that each renders an article with the
  * matching slug-derived id.
@@ -48,15 +48,32 @@ export const FiltersByTab: Story = {
     });
     await expect(tab).toHaveAttribute('href', `#project-${target.slug}`);
 
-    // Keep the fragment click inside the Storybook test frame.
+    // Keep native fragment navigation from unloading the browser test frame.
+    // Resolve the clicked link against the actual rendered article below.
     tab.addEventListener('click', (event) => event.preventDefault(), {
       once: true,
     });
     await userEvent.click(tab);
-    await expect(tab).toHaveFocus();
 
-    const article = canvasElement.querySelector(`#project-${target.slug}`);
+    const article = canvasElement.querySelector<HTMLElement>(
+      tab.getAttribute('href') ?? '',
+    );
     await expect(article).not.toBeNull();
+    const notes = within(article!);
+    const toggle = notes.getByText(/project notes/i);
+    await expect(notes.getAllByRole('definition')[0]).not.toBeVisible();
+    await userEvent.click(toggle);
+    await expect(notes.getAllByRole('definition')[0]).toBeVisible();
+    await userEvent.click(toggle);
+    await expect(notes.getAllByRole('definition')[0]).not.toBeVisible();
+    for (const project of projects) {
+      for (const { href, label } of project.links) {
+        await expect(canvas.getByRole('link', { name: label })).toHaveAttribute(
+          'href',
+          href,
+        );
+      }
+    }
     await expect(article?.tagName.toLowerCase()).toBe('article');
   },
 };
