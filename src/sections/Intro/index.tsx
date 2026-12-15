@@ -94,8 +94,10 @@ export const Intro: FC = () => (
                   portrait-image reveal-image relative z-10 h-auto w-full
                   drop-shadow-[0_35px_55px_rgba(22,39,71,0.22)]
                 "
+                height={723}
                 sizes="(max-width: 768px) 92vw, 500px"
                 src={me}
+                width={800}
               />
               <span aria-hidden="true" className="portrait-frame" />
               <span
