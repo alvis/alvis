@@ -2997,8 +2997,12 @@ next-route-announcer {
     position: relative;
   }
 
-  main > header + section:not(.section-transition)::before,
-  main > section + section:not(.section-transition)::before {
+  main:not([data-flight-home])
+    > header
+    + section:not(.section-transition)::before,
+  main:not([data-flight-home])
+    > section
+    + section:not(.section-transition)::before {
     position: absolute;
     top: -7rem;
     right: 0;
