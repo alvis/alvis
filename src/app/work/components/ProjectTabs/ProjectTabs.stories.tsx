@@ -1,3 +1,5 @@
+import { expect } from 'storybook/test';
+
 import { projects } from '#content';
 
 import { ProjectTabs } from './ProjectTabs';
@@ -29,8 +31,8 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 /**
- * Default render — full project list from `#content`, two-column shell
- * with the sticky selector sidebar and stacked detail articles.
+ * Default render — full project list from `#content`, illustrated entries
+ * with a linked index and expandable project notes.
  */
 export const Default: Story = {
   args: { projects },
@@ -75,7 +77,7 @@ export const Empty: Story = {
         kind: 'Placeholder',
         summary:
           'A placeholder used when an upstream filter would otherwise produce an empty list.',
-        thesis: 'The empty state still earns its presence on the page.',
+        question: 'What comes next?',
         details: ['Add projects to `#content` to populate this view.'],
         proof: [
           {
@@ -92,4 +94,12 @@ export const Empty: Story = {
       <ProjectTabs {...args} />
     </div>
   ),
+};
+
+/** A project can be introduced in one sentence. */
+export const ShortSummary: Story = {
+  args: { projects: [{ ...projects[0], summary: 'A new direction.' }] },
+  play: async ({ canvas }) => {
+    await expect(canvas.getByText('A new direction.')).toBeVisible();
+  },
 };
