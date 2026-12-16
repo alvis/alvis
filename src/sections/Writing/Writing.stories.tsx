@@ -15,15 +15,20 @@ export default meta;
 
 type Story = StoryObj<typeof meta>;
 
-export const WithoutRasterThumbnails: Story = {
+export const FeaturedEssayLinks: Story = {
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
+    const [article] = canvas.getAllByRole('article');
+    const preview = within(article!);
+    const title = preview.getByRole('heading', { level: 3 });
+    const link = within(title).getByRole('link');
+    const actions = preview.getAllByRole('link', {
+      name: `Read ${link.textContent}`,
+    });
 
-    await expect(canvas.queryAllByRole('img')).toHaveLength(0);
-    await expect(
-      canvasElement.querySelectorAll('.essay-signal'),
-    ).not.toHaveLength(0);
-    await expect(canvasElement.querySelector('.writing-watermark')).toBeNull();
-    await expect(canvasElement.querySelector('[class*="outline"]')).toBeNull();
+    await expect(actions).toHaveLength(2);
+    await expect(actions[0]).toHaveAttribute('href', link.getAttribute('href'));
+    await expect(actions[1]).toHaveAttribute('href', link.getAttribute('href'));
+    await expect(preview.queryByRole('img')).not.toBeInTheDocument();
   },
 };

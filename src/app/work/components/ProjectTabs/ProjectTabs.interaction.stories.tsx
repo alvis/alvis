@@ -48,7 +48,12 @@ export const FiltersByTab: Story = {
     });
     await expect(tab).toHaveAttribute('href', `#project-${target.slug}`);
 
+    // Keep the fragment click inside the Storybook test frame.
+    tab.addEventListener('click', (event) => event.preventDefault(), {
+      once: true,
+    });
     await userEvent.click(tab);
+    await expect(tab).toHaveFocus();
 
     const article = canvasElement.querySelector(`#project-${target.slug}`);
     await expect(article).not.toBeNull();
