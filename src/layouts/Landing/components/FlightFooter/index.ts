@@ -1,0 +1,1 @@
+export { FlightFooter } from './FlightFooter';

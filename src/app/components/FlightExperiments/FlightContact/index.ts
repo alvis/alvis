@@ -1,0 +1,1 @@
+export { FlightContact } from './FlightContact';

@@ -1,12 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import {
-  getEssayReadingStops,
-  getRelatedEssays,
-  getSectionAnchor,
-  OPENING_ANCHOR,
-  THEMES_ANCHOR,
-} from './navigation';
+import { getRelatedEssays, getSectionAnchor } from './navigation';
 
 import type { Essay } from './essays';
 
@@ -18,7 +12,7 @@ const BASE_ESSAY: Essay = {
   date: 'May 1, 2026',
   category: 'Systems',
   summary: 'summary',
-  image: '/images/blog/base.webp',
+  image: '/images/flight/lunch.webp',
   imageAlt: 'alt',
   readingTime: '5 min',
   tags: [],
@@ -69,24 +63,6 @@ describe('fn:getSectionAnchor', () => {
   it('should number section anchors from one', () => {
     expect(getSectionAnchor(0)).toBe('section-1');
     expect(getSectionAnchor(4)).toBe('section-5');
-  });
-});
-
-describe('fn:getEssayReadingStops', () => {
-  it('should bracket the section headings with the opening and themes stops', () => {
-    expect(getEssayReadingStops(HARNESS)).toEqual([
-      { anchor: OPENING_ANCHOR, title: 'Opening' },
-      { anchor: 'section-1', title: 'I. The loop' },
-      { anchor: 'section-2', title: 'II. Memory' },
-      { anchor: THEMES_ANCHOR, title: 'Themes' },
-    ]);
-  });
-
-  it('should keep only the opening and themes stops when the body has no headings', () => {
-    expect(getEssayReadingStops(BASE_ESSAY)).toEqual([
-      { anchor: OPENING_ANCHOR, title: 'Opening' },
-      { anchor: THEMES_ANCHOR, title: 'Themes' },
-    ]);
   });
 });
 

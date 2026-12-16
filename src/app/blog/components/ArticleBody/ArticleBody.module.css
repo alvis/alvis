@@ -1,0 +1,91 @@
+.prose {
+  max-width: 690px;
+  margin: auto;
+  font:
+    400 clamp(18px, 1.42vw, 21px) / 1.76 var(--body),
+    system-ui,
+    sans-serif;
+  letter-spacing: -0.009em;
+  overflow-wrap: anywhere;
+}
+
+.prose p {
+  margin: 0;
+}
+
+.prose p + p {
+  margin-top: 1.15em;
+}
+
+/* the opening paragraph is set larger and starts with a rust drop cap */
+.opening {
+  font-size: 1.2em;
+  line-height: 1.53;
+}
+
+.opening::first-letter {
+  float: left;
+  margin: 4px 0.11em 0 0;
+  color: var(--rust);
+  font:
+    3.25em / 0.9 Georgia,
+    'Times New Roman',
+    serif;
+}
+
+.heading {
+  margin: 1.6em 0 0.6em;
+  font:
+    500 1.65em / 1.12 var(--display),
+    system-ui,
+    sans-serif;
+  letter-spacing: -0.043em;
+  scroll-margin-top: 28px;
+  text-wrap: balance;
+}
+
+.accent {
+  color: var(--rust);
+  font-family: var(--italic), Georgia, serif;
+  font-style: italic;
+}
+
+.pull {
+  margin: 1.6em 0;
+  padding: 0.1em 0 0.1em 1.1em;
+  border-inline-start: 2px solid var(--rust);
+  font:
+    italic 400 1.3em / 1.35 var(--italic),
+    Georgia,
+    serif;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+
+.figure {
+  margin: 1.8em 0;
+}
+
+.picture {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 0 auto;
+  mix-blend-mode: multiply;
+}
+
+.figcaption {
+  margin: 0.4em 0 0;
+  color: var(--rust);
+  font:
+    400 clamp(22px, 2vw, 31px) / 1.2 var(--hand),
+    cursive;
+  text-align: center;
+  transform: rotate(-2deg);
+}
+
+@media (max-width: 720px) {
+  .opening {
+    font-size: 1.1em;
+  }
+}

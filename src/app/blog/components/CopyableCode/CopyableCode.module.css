@@ -1,0 +1,73 @@
+.figure {
+  margin: 1.8em 0;
+}
+
+.bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 0 0 8px;
+  color: var(--rust);
+  font: 500 14px/1.45 var(--mono);
+}
+
+.caption {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.copy {
+  flex: none;
+  min-height: 32px;
+  padding: 0 4px;
+  border: 0;
+  border-bottom: 1px solid currentcolor;
+  background: none;
+  color: var(--rust);
+  font:
+    500 13px/1 var(--label),
+    system-ui,
+    sans-serif;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.copy[data-status='failed'] {
+  color: var(--ink);
+}
+
+.pre {
+  width: 100%;
+  margin: 0;
+  padding: 21px;
+  overflow: auto;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    color-mix(in srgb, var(--ink) 5%, transparent) 9% 86%,
+    transparent
+  );
+  border-inline-start: 3px solid var(--rust);
+  font: 0.77em/1.65 var(--mono);
+  tab-size: 2;
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (max-width: 900px) {
+  .pre {
+    padding: 15px;
+    font-size: 0.8em;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+}
