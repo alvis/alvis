@@ -1,0 +1,40 @@
+.head {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.title {
+  margin: 0;
+  font:
+    500 clamp(42px, 6.6vw, 104px) / 1.01 var(--display),
+    system-ui,
+    sans-serif;
+  letter-spacing: -0.055em;
+  text-align: center;
+  text-wrap: balance;
+}
+
+.accent {
+  color: var(--rust);
+  font-family: var(--italic), Georgia, serif;
+  font-style: italic;
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (max-width: 720px) {
+  .head {
+    justify-content: flex-start;
+  }
+  .title {
+    text-align: left;
+  }
+}

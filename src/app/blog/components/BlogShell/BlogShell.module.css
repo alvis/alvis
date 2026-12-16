@@ -1,0 +1,39 @@
+/* tokens come from the root layout (--flight-*); each falls back to the
+   approved design value so the page still reads when a token is missing */
+
+.root {
+  --paper: var(--flight-paper, #f7f1e6);
+  --ink: var(--flight-ink, #142841);
+  --rust: var(--flight-rust, #b74c25);
+  --line: color-mix(in srgb, var(--ink) 16%, transparent);
+  --display: var(--flight-display, 'DM Sans');
+  --body: var(--flight-body, 'Inter');
+  --italic: var(--flight-italic, 'Fraunces');
+  --label: var(--flight-label, 'IBM Plex Sans');
+  --hand: var(--flight-hand, 'Caveat');
+  --mono:
+    var(--flight-mono, ui-monospace), 'SFMono-Regular', Menlo, Consolas,
+    monospace;
+
+  position: relative;
+  display: block;
+  min-height: 60vh;
+  overflow-x: clip;
+  color: var(--ink);
+  font-family: var(--body), system-ui, sans-serif;
+}
+
+.root:focus {
+  outline: none;
+}
+
+.root :focus-visible {
+  outline: 2px dashed var(--rust);
+  outline-offset: 5px;
+}
+
+.wrap {
+  width: min(1150px, 88%);
+  margin-inline: auto;
+  padding-block: clamp(34px, 5vw, 86px) 2rem;
+}
