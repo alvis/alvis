@@ -1,13 +1,5 @@
 import type { Essay } from './essays';
 
-/** an in-page stop on an essay's reading rail */
-export interface EssaySection {
-  /** element id the stop links to */
-  anchor: string;
-  /** label shown on the rail */
-  title: string;
-}
-
 /** an essay linked to another through a theme word both share */
 export interface RelatedEssay {
   /** route slug of the related essay */
@@ -33,25 +25,6 @@ const IGNORED_THEME_WORDS: ReadonlySet<string> = new Set([
 
 /** shortest theme word, in characters, that can connect two essays */
 const MIN_THEME_WORD_LENGTH = 4;
-
-/**
- * lists the rail stops of an essay in reading order: the opening, each
- * section heading, then the closing themes
- * @param essay essay whose body supplies the section headings
- * @returns rail stops with their in-page anchors
- */
-export function getEssayReadingStops(essay: Essay): EssaySection[] {
-  return [
-    { anchor: OPENING_ANCHOR, title: 'Opening' },
-    ...essay.body
-      .filter((block) => block.kind === 'heading')
-      .map((block, index) => ({
-        anchor: getSectionAnchor(index),
-        title: block.text,
-      })),
-    { anchor: THEMES_ANCHOR, title: 'Themes' },
-  ];
-}
 
 /**
  * derives the element id of the n-th section heading of an essay body
