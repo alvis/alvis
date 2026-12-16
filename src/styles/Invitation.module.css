@@ -1,0 +1,33 @@
+.trail {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.28em;
+  min-height: 44px;
+  color: var(--flight-rust);
+  font: clamp(22px, 1.85vw, 29px)/1.1 var(--flight-hand);
+  letter-spacing: normal;
+  transform: rotate(-2deg);
+}
+.trail::before {
+  content: '';
+  width: clamp(36px, 4.8vw, 76px);
+  height: 1.05em;
+  background: currentColor;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 28'%3E%3Cpath d='M2 21C20 20 46 2 35 3S20 35 55 19Q64 15 78 13' fill='none' stroke='black' stroke-linecap='round' stroke-dasharray='2 4' stroke-width='1.8'/%3E%3C/svg%3E")
+    center / contain no-repeat;
+}
+a:is(:hover, :focus-visible) .trail,
+.trail:is(:hover, :focus-visible) {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .trail > span {
+    transition: transform 0.25s ease;
+  }
+  a:is(:hover, :focus-visible) .trail > span,
+  .trail:is(:hover, :focus-visible) > span {
+    transform: translate(3px, -3px);
+  }
+}
